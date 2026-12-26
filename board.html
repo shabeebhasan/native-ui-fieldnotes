@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldnotes · Editorial board</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:4vw;background:#f2f3ef;color:#152f32;font:16px/1.5 system-ui}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-bottom:1px solid #becbc8;padding-bottom:18px}
+h1{font-size:clamp(28px,4vw,54px);line-height:1.05;letter-spacing:-.05em;margin:12px 0}
+small,button{font:600 12px ui-monospace,monospace;letter-spacing:.04em}
+button{border:0;padding:12px 16px;background:#153e40;color:white;border-radius:7px;cursor:pointer}
+a{color:inherit;text-underline-offset:4px}header div{margin-right:auto}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:16px}
+h2{font-size:16px;border-top:4px solid var(--tone);padding-top:12px;display:flex;justify-content:space-between}
+article{border:1px solid #dbe0da;border-radius:12px;padding:16px;background:white;margin-bottom:12px}
+article a{display:block;text-decoration:none;font-weight:650;line-height:1.3;margin:8px 0}
+article a:hover{text-decoration:underline}p,summary,details{font-size:14px;color:#41595a}summary{cursor:pointer;font-weight:600}
+article small{color:#486663}#status{font-size:13px}section{min-width:0}
+</style>
+<header><div><small>SWIFTUI &nbsp; / &nbsp; JETPACK COMPOSE</small><h1>Native UI Fieldnotes</h1></div>
+<a href="https://github.com/shabeebhasan/native-ui-fieldnotes/issues">Manage issues ↗</a>
+<button id="refresh">Refresh board</button></header>
+<p id="status" role="status"></p><main></main>
+<script>
+const data=[["Liquid Glass in SwiftUI and a Compose mini player","Why do playback controls turn fuzzy when you blur a whole card?","Build matching play and solid-surface toggles. Compare iOS 26 glass, older material and a translucent Compose Surface.","Confirm all three surfaces keep the glyph sharp. Check a small phone and large text.","https://developer.apple.com/documentation/SwiftUI/Applying-Liquid-Glass-to-custom-views","https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier"],["SwiftUI glass controls that merge and separate","What makes two nearby controls look like one piece of glass?","Build an expanding bookmark menu with GlassEffectContainer, spacing and stable glass IDs.","Capture the spacing boundary and a Reduce Motion run.","https://developer.apple.com/documentation/swiftui/glasseffectcontainer","https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion"],["Android blur without blurry text","How do you frost only the artwork?","Create a split view with blur on a background copy and a separate crisp foreground. Add an opaque API 30 fallback.","Compare API 30 and 31 screenshots and record clipping at each edge.","https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier"],["When glass fails accessibility checks","Can a listener operate the player without seeing its icons?","Add VoiceOver and TalkBack labels, a grouped switch, large-text layouts and solid controls.","Document focus order, measured contrast on light and dark art, and a screen-reader walkthrough.","https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency","https://developer.android.com/develop/ui/compose/accessibility/semantics"],["SwiftUI and Compose state after rotation or relaunch","Why did the selected episode reset?","Contrast transient view state, SceneStorage and rememberSaveable with durable favorites.","Publish a matrix for rotation, scene recreation, process recreation and cold launch.","https://developer.apple.com/documentation/swiftui/scenestorage","https://developer.android.com/develop/ui/compose/state-saving"],["From phone tabs to tablet navigation","Can you resize the library without losing the selected album?","Build a NavigationSplitView and an adaptive Compose navigation suite backed by stable album IDs.","Resize the window in both directions, test back navigation and verify selection survives.","https://developer.apple.com/documentation/swiftui/navigationsplitview","https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation"],["A photo picker for album covers","What happens when a user cancels or chooses a huge photo?","Implement PhotosPicker and PickVisualMedia, downsample a preview and show loading and failed states.","Exercise cancel, repeat selection and a large image. Document memory and permission behavior.","https://developer.apple.com/documentation/photokit/bringing-photos-picker-to-your-swiftui-app","https://developer.android.com/training/data-storage/shared/photopicker"],["Smooth scrolling through 1,000 episodes","Which work is actually slowing down the list?","Generate deterministic episode fixtures, compare eager and lazy containers, then move thumbnail work off the scroll path.","Record device, build mode and three comparable traces on each platform. Publish raw measurements.","https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks","https://developer.android.com/develop/ui/compose/lists"],["Compose search with cancellation","What if the first search finishes after the latest one?","Use LaunchedEffect keyed by query and a fake repository with controlled delays.","Test rapid typing, empty query, navigation away and stale responses.","https://developer.android.com/develop/ui/compose/side-effects"],["Shared album artwork in Compose","How can a thumbnail expand without a jump?","Build list-to-detail shared element transitions with stable keys and a simple fallback.","Check reverse navigation, rapid taps and reduced motion.","https://developer.android.com/develop/ui/compose/animation/shared-elements"],["Measure Compose startup with Baseline Profiles","Does precompiling the library path help this app?","Create a Macrobenchmark journey and generate a profile for playback and library navigation.","Compare release builds on one physical device. Include median, range and commands to reproduce.","https://developer.android.com/develop/ui/compose/performance/baseline-profiles"],["SwiftUI performance clinic for scrolling artwork","Why does changing one playback label update the library?","Compare broad state reads and a local observation boundary using an Instruments trace.","Publish the minimal code diff and traces with identical scrolling and playback inputs.","https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks"]];
+const stages=['Backlog','Ready','In progress','Review','Published'];
+const colors=['#9caeac','#4294ae','#ea9528','#9461bc','#298464'];
+const repo='shabeebhasan/native-ui-fieldnotes';
+const statusLine=document.querySelector('#status');
+function add(parent,tag,value){
+ const e=document.createElement(tag);e.textContent=value;parent.append(e);return e
+}
+function render(states){
+ const m=document.querySelector('main');m.replaceChildren();
+ stages.forEach((stage,j)=>{
+ const lane=add(m,'section','');lane.style.setProperty('--tone',colors[j]);
+ add(add(lane,'h2',stage),'span',states.filter(v=>v===stage).length);
+ data.forEach(([title,q,action,test],i)=>{
+ if(states[i]!==stage)return;
+ const c=add(lane,'article','');add(c,'small','#'+String(i+1).padStart(2,'0'));
+ const a=add(c,'a',title);a.href='https://github.com/'+repo+'/issues/'+(i+1);
+ add(c,'p',q);const d=add(c,'details','');add(d,'summary','Demo & checks');add(d,'p',action);add(d,'p',test);
+ })
+ })
+}
+async function sync(){
+ statusLine.textContent='Checking GitHub…';
+ try {
+ const r=await fetch('https://api.github.com/repos/'+repo+'/issues?state=all&per_page=100',{cache:'no-store'});
+ if(!r.ok)throw Error();
+ const issues=await r.json();
+ render(data.map((_,i)=>{
+ const issue=issues.find(v=>v.number===i+1);
+ if(!issue)throw Error();
+ return issue.state==='closed'?'Published':stages.find(s=>issue.labels.some(l=>l.name===s))||'Backlog'
+ }));
+ statusLine.textContent='Updated '+new Date().toLocaleTimeString()+' · Open a title to edit its label in GitHub. Close after publication.';
+ }catch{statusLine.textContent='GitHub unavailable. Showing the last loaded board or the initial plan.'}
+}
+render(data.map((_,i)=>i===0?'In progress':i<3?'Ready':'Backlog'));
+document.querySelector('#refresh').onclick=sync;sync()
+</script></html>

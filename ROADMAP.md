@@ -1,0 +1,123 @@
+# Editorial roadmap
+
+Start with the same player on both platforms. Reuse its library, search and covers in later experiments. The order follows implementation dependencies and reader questions. Search volume has not been measured.
+
+## 01 · Liquid Glass in SwiftUI and a Compose mini player
+
+Why do playback controls turn fuzzy when you blur a whole card?
+
+Build matching play and solid-surface toggles. Compare iOS 26 glass, older material and a translucent Compose Surface.
+
+**Acceptance check** — Confirm all three surfaces keep the glyph sharp. Check a small phone and large text.
+
+[Apple · Applying-Liquid-Glass-to-custom-views](https://developer.apple.com/documentation/SwiftUI/Applying-Liquid-Glass-to-custom-views) · [Android · blur.modifier](https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier)
+
+## 02 · SwiftUI glass controls that merge and separate
+
+What makes two nearby controls look like one piece of glass?
+
+Build an expanding bookmark menu with GlassEffectContainer, spacing and stable glass IDs.
+
+**Acceptance check** — Capture the spacing boundary and a Reduce Motion run.
+
+[Apple · glasseffectcontainer](https://developer.apple.com/documentation/swiftui/glasseffectcontainer) · [Apple · accessibilityreducemotion](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducemotion)
+
+## 03 · Android blur without blurry text
+
+How do you frost only the artwork?
+
+Create a split view with blur on a background copy and a separate crisp foreground. Add an opaque API 30 fallback.
+
+**Acceptance check** — Compare API 30 and 31 screenshots and record clipping at each edge.
+
+[Android · blur.modifier](https://developer.android.com/reference/kotlin/androidx/compose/ui/draw/blur.modifier)
+
+## 04 · When glass fails accessibility checks
+
+Can a listener operate the player without seeing its icons?
+
+Add VoiceOver and TalkBack labels, a grouped switch, large-text layouts and solid controls.
+
+**Acceptance check** — Document focus order, measured contrast on light and dark art, and a screen-reader walkthrough.
+
+[Apple · accessibilityreducetransparency](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency) · [Android · semantics](https://developer.android.com/develop/ui/compose/accessibility/semantics)
+
+## 05 · SwiftUI and Compose state after rotation or relaunch
+
+Why did the selected episode reset?
+
+Contrast transient view state, SceneStorage and rememberSaveable with durable favorites.
+
+**Acceptance check** — Publish a matrix for rotation, scene recreation, process recreation and cold launch.
+
+[Apple · scenestorage](https://developer.apple.com/documentation/swiftui/scenestorage) · [Android · state-saving](https://developer.android.com/develop/ui/compose/state-saving)
+
+## 06 · From phone tabs to tablet navigation
+
+Can you resize the library without losing the selected album?
+
+Build a NavigationSplitView and an adaptive Compose navigation suite backed by stable album IDs.
+
+**Acceptance check** — Resize the window in both directions, test back navigation and verify selection survives.
+
+[Apple · navigationsplitview](https://developer.apple.com/documentation/swiftui/navigationsplitview) · [Android · build-adaptive-navigation](https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation)
+
+## 07 · A photo picker for album covers
+
+What happens when a user cancels or chooses a huge photo?
+
+Implement PhotosPicker and PickVisualMedia, downsample a preview and show loading and failed states.
+
+**Acceptance check** — Exercise cancel, repeat selection and a large image. Document memory and permission behavior.
+
+[Apple · bringing-photos-picker-to-your-swiftui-app](https://developer.apple.com/documentation/photokit/bringing-photos-picker-to-your-swiftui-app) · [Android · photopicker](https://developer.android.com/training/data-storage/shared/photopicker)
+
+## 08 · Smooth scrolling through 1,000 episodes
+
+Which work is actually slowing down the list?
+
+Generate deterministic episode fixtures, compare eager and lazy containers, then move thumbnail work off the scroll path.
+
+**Acceptance check** — Record device, build mode and three comparable traces on each platform. Publish raw measurements.
+
+[Apple · creating-performant-scrollable-stacks](https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks) · [Android · lists](https://developer.android.com/develop/ui/compose/lists)
+
+## 09 · Compose search with cancellation
+
+What if the first search finishes after the latest one?
+
+Use LaunchedEffect keyed by query and a fake repository with controlled delays.
+
+**Acceptance check** — Test rapid typing, empty query, navigation away and stale responses.
+
+[Android · side-effects](https://developer.android.com/develop/ui/compose/side-effects)
+
+## 10 · Shared album artwork in Compose
+
+How can a thumbnail expand without a jump?
+
+Build list-to-detail shared element transitions with stable keys and a simple fallback.
+
+**Acceptance check** — Check reverse navigation, rapid taps and reduced motion.
+
+[Android · shared-elements](https://developer.android.com/develop/ui/compose/animation/shared-elements)
+
+## 11 · Measure Compose startup with Baseline Profiles
+
+Does precompiling the library path help this app?
+
+Create a Macrobenchmark journey and generate a profile for playback and library navigation.
+
+**Acceptance check** — Compare release builds on one physical device. Include median, range and commands to reproduce.
+
+[Android · baseline-profiles](https://developer.android.com/develop/ui/compose/performance/baseline-profiles)
+
+## 12 · SwiftUI performance clinic for scrolling artwork
+
+Why does changing one playback label update the library?
+
+Compare broad state reads and a local observation boundary using an Instruments trace.
+
+**Acceptance check** — Publish the minimal code diff and traces with identical scrolling and playback inputs.
+
+[Apple · creating-performant-scrollable-stacks](https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks)
