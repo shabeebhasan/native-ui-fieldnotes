@@ -1,0 +1,122 @@
+[
+  {
+    "number": 1,
+    "title": "Liquid Glass in SwiftUI and a sharp mini player in Compose",
+    "slug": "swiftui-liquid-glass-compose-mini-player",
+    "description": "Compare native Liquid Glass on iOS with a translucent Material 3 player on Android. Keep controls sharp and provide a solid fallback.",
+    "caption": "Night radio on Android. The player simulates playback and provides a solid alternative to the translucent surface.",
+    "source": "01-glass.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 2,
+    "slug": "swiftui-liquid-glass-morphing",
+    "title": "SwiftUI Liquid Glass buttons that merge and separate",
+    "description": "Compare 12 and 50 point gaps in a SwiftUI GlassEffectContainer. Keep button identity stable and respect Reduce Motion on iOS 26.",
+    "caption": "The bookmark appears beside the menu on iOS 26.5. The yellow disc makes the boundary between surfaces visible.",
+    "source": "02-swiftui-liquid-glass-morphing.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 3,
+    "slug": "compose-blur-background-sharp-text",
+    "title": "Jetpack Compose blur without fuzzy text",
+    "description": "Keep text readable over blurred artwork in Jetpack Compose. Compare three modifier placements and a solid fallback before Android 12.",
+    "caption": "Switching from Whole to Cover leaves the timer sharp. Solid removes the filter entirely.",
+    "source": "03-compose-blur-background-sharp-text.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 4,
+    "slug": "accessible-glass-controls-swiftui-compose",
+    "title": "Accessible glass controls in SwiftUI and Compose",
+    "description": "Build a player with a solid surface option, a single accessible switch and a play button that announces the next action.",
+    "caption": "The player changes its action and surface together for the recording. The two controls are independent during manual use.",
+    "source": "04-accessible-glass-controls-swiftui-compose.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 5,
+    "slug": "swiftui-scenestorage-compose-remembersaveable",
+    "title": "SceneStorage and rememberSaveable for an album picker",
+    "description": "Separate the selected album from a saved favorite using SwiftUI SceneStorage, AppStorage, Compose rememberSaveable and Android preferences.",
+    "caption": "The iOS capture advances the selection and saves it. In the app you can change selection without overwriting your favorite.",
+    "source": "05-swiftui-scenestorage-compose-remembersaveable.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 6,
+    "slug": "swiftui-compose-adaptive-navigation",
+    "title": "Adaptive navigation in SwiftUI and Jetpack Compose",
+    "description": "Preserve selection when a phone library becomes a tablet layout using NavigationSplitView and Material 3 NavigationSuiteScaffold.",
+    "caption": "The compact iOS library opens Low tide. The same selection drives the detail column when space permits.",
+    "source": "06-swiftui-compose-adaptive-navigation.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 7,
+    "slug": "swiftui-android-photo-picker-thumbnail",
+    "title": "Photo picker previews in SwiftUI and Android",
+    "description": "Load album artwork with PhotosPicker and PickVisualMedia. Bound the decoded preview size and handle cancellation and failed reads.",
+    "caption": "The built-in cover switch demonstrates preview sizing without exposing a personal photo library. Use Choose photo to exercise the system picker.",
+    "source": "07-swiftui-android-photo-picker-thumbnail.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 8,
+    "slug": "swiftui-lazyvstack-compose-lazycolumn",
+    "title": "Scrolling 1,000 rows in SwiftUI and Compose",
+    "description": "Compare eager and lazy episode lists using the same generated artwork, stable keys and a reproducible scroll test on iOS and Android.",
+    "caption": "The SwiftUI lazy list scrolls through numbered episodes. Row numbers make skipped or repeated items easier to spot.",
+    "source": "08-swiftui-lazyvstack-compose-lazycolumn.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 9,
+    "slug": "compose-search-cancellation-launchedeffect",
+    "title": "Stop stale Jetpack Compose search results",
+    "description": "Use LaunchedEffect with a query key and a deliberately slow fake search to reproduce and prevent stale responses in Compose.",
+    "caption": "Typing “blue” narrows six albums to Blue hour. This emulator recording is sped up 1.65×.",
+    "source": "09-compose-search-cancellation-launchedeffect.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 10,
+    "slug": "compose-shared-element-album-art",
+    "title": "Shared element transitions for album art in Compose",
+    "description": "Connect a Jetpack Compose album thumbnail to its detail view with SharedTransitionLayout, stable keys and reversible navigation.",
+    "caption": "Blue hour expands from the second row and returns to its original place. The same artwork key connects the two layouts.",
+    "source": "10-compose-shared-element-album-art.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 11,
+    "slug": "android-baseline-profile-startup-macrobenchmark",
+    "title": "Measure Android startup with a Baseline Profile",
+    "description": "Generate a Baseline Profile for a Compose library and compare cold startup with two Macrobenchmark compilation modes on a physical Android device.",
+    "caption": "The recording shows the library and scroll path used for profiling. It is an emulator demonstration, not a timing result.",
+    "source": "11-android-baseline-profile-startup-macrobenchmark.md",
+    "ready": true,
+    "date": "2026-12-27"
+  },
+  {
+    "number": 12,
+    "slug": "swiftui-instruments-view-updates",
+    "title": "Trace SwiftUI view updates with Instruments",
+    "description": "Move a one-second playback clock from a SwiftUI parent into a small observer. Compare update scope in Instruments with the same list and timer.",
+    "caption": "The elapsed counter ticks above 1,000 episodes. Observe in parent switches the subscription boundary while the clock keeps running.",
+    "source": "12-swiftui-instruments-view-updates.md",
+    "ready": true,
+    "date": "2026-12-27"
+  }
+]

@@ -18,10 +18,33 @@ Clone this repository and open the project for your platform.
 - **iOS** — Open `ios/Fieldnotes.xcodeproj` in Xcode 26 or later. Select the Fieldnotes scheme and an iPhone simulator. Press Run. Use iOS 26 or later to see glass.
 - **Android** — Open `android/` in Android Studio with Android SDK 35 and a JDK 17 or 21. Sync Gradle and press Run. For a debug APK from the command line use `cd android && ./gradlew :app:assembleDebug` with ANDROID_HOME configured.
 
-Both debug builds compiled locally. Device accessibility and visual checks are tracked in [issue 1](https://github.com/shabeebhasan/native-ui-fieldnotes/issues/1).
 
-## Follow the series
+## Study index
 
-[12 research briefs](ROADMAP.md) · [Editorial tasks](https://github.com/shabeebhasan/native-ui-fieldnotes/issues)
+Select a numbered study from the launcher. On Android, use the system Back gesture to leave a study. On iOS, choose All studies. The capture scripts use built-in artwork and demonstration state only.
 
-Open `board.html` from your checkout to see the columns. It reads public GitHub issue labels on load and on refresh. Open a card title to update its status on GitHub. Use one workflow label per issue and close it after publication.
+| Study | Article | Source | Recording |
+| --- | --- | --- | --- |
+| 01 · Both | [Liquid Glass in SwiftUI and a sharp mini player in Compose](https://shabeeb.baydot.net/blog/swiftui-liquid-glass-compose-mini-player/) | [Markdown](articles/01-glass.md) | [Watch](media/01.mp4) · [Still](media/01.webp) |
+| 02 · iOS | [SwiftUI Liquid Glass buttons that merge and separate](https://shabeeb.baydot.net/blog/swiftui-liquid-glass-morphing/) | [Markdown](articles/02-swiftui-liquid-glass-morphing.md) | [Watch](media/02.mp4) · [Still](media/02.webp) |
+| 03 · Android | [Jetpack Compose blur without fuzzy text](https://shabeeb.baydot.net/blog/compose-blur-background-sharp-text/) | [Markdown](articles/03-compose-blur-background-sharp-text.md) | [Watch](media/03.mp4) · [Still](media/03.webp) |
+| 04 · Both | [Accessible glass controls in SwiftUI and Compose](https://shabeeb.baydot.net/blog/accessible-glass-controls-swiftui-compose/) | [Markdown](articles/04-accessible-glass-controls-swiftui-compose.md) | [Watch](media/04.mp4) · [Still](media/04.webp) |
+| 05 · Both | [SceneStorage and rememberSaveable for an album picker](https://shabeeb.baydot.net/blog/swiftui-scenestorage-compose-remembersaveable/) | [Markdown](articles/05-swiftui-scenestorage-compose-remembersaveable.md) | [Watch](media/05.mp4) · [Still](media/05.webp) |
+| 06 · Both | [Adaptive navigation in SwiftUI and Jetpack Compose](https://shabeeb.baydot.net/blog/swiftui-compose-adaptive-navigation/) | [Markdown](articles/06-swiftui-compose-adaptive-navigation.md) | [Watch](media/06.mp4) · [Still](media/06.webp) |
+| 07 · Both | [Photo picker previews in SwiftUI and Android](https://shabeeb.baydot.net/blog/swiftui-android-photo-picker-thumbnail/) | [Markdown](articles/07-swiftui-android-photo-picker-thumbnail.md) | [Watch](media/07.mp4) · [Still](media/07.webp) |
+| 08 · Both | [Scrolling 1,000 rows in SwiftUI and Compose](https://shabeeb.baydot.net/blog/swiftui-lazyvstack-compose-lazycolumn/) | [Markdown](articles/08-swiftui-lazyvstack-compose-lazycolumn.md) | [Watch](media/08.mp4) · [Still](media/08.webp) |
+| 09 · Android | [Stop stale Jetpack Compose search results](https://shabeeb.baydot.net/blog/compose-search-cancellation-launchedeffect/) | [Markdown](articles/09-compose-search-cancellation-launchedeffect.md) | [Watch](media/09.mp4) · [Still](media/09.webp) |
+| 10 · Android | [Shared element transitions for album art in Compose](https://shabeeb.baydot.net/blog/compose-shared-element-album-art/) | [Markdown](articles/10-compose-shared-element-album-art.md) | [Watch](media/10.mp4) · [Still](media/10.webp) |
+| 11 · Android | [Measure Android startup with a Baseline Profile](https://shabeeb.baydot.net/blog/android-baseline-profile-startup-macrobenchmark/) | [Markdown](articles/11-android-baseline-profile-startup-macrobenchmark.md) | [Watch](media/11.mp4) · [Still](media/11.webp) |
+| 12 · iOS | [Trace SwiftUI view updates with Instruments](https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/) | [Markdown](articles/12-swiftui-instruments-view-updates.md) | [Watch](media/12.mp4) · [Still](media/12.webp) |
+
+## Reproduce a recording
+
+- In the iOS scheme's Run environment, set LAB to a supported study number and CAPTURE to 1 for scripted changes. Remove both for manual testing.
+- On Android, after installing the app, try `adb shell am start -S -n dev.fieldnotes/.MainActivity --ei lab 9 --ez capture true`. Scripted sequences are available for studies 3, 9, 10 and 11.
+- The photo study shows built-in covers in the recording. Choose your own image to exercise the picker. The player does not output audio.
+- The benchmark module includes a generator and comparison test. See study 11 for separate commands. The emulator recording shows the journey only. No physical-device measurements or accessibility certification are claimed.
+
+[Research briefs](ROADMAP.md) · [Editorial tasks](https://github.com/shabeebhasan/native-ui-fieldnotes/issues)
+
+Open `board.html` from your checkout to load the issue status from GitHub. Published means that the article is live. Device-specific checks may still be open inside the issue.

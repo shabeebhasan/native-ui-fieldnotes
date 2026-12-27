@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct FieldnotesApp: App {
     var body: some Scene {
-        WindowGroup { PlayerStudy().preferredColorScheme(.dark) }
+        WindowGroup { Lab().preferredColorScheme(.dark) }
     }
 }
 
@@ -66,6 +66,260 @@ extension View {
             glassEffect(.regular.tint(.black.opacity(0.55)), in: shape)
         } else {
             background(.thickMaterial, in: shape)
+        }
+    }
+}
+
+import PhotosUI
+import ImageIO
+
+let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope"]
+let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
+
+struct Lab: View {
+    @State private var selected = Int(ProcessInfo.processInfo.environment["LAB"] ?? "")
+    var body: some View {
+        if selected == 6 {
+            VStack {
+                Button("All studies") { selected = nil }.tint(.mint)
+                AdaptiveLibrary()
+            }
+        } else { library }
+    }
+
+    var library: some View {
+        NavigationStack {
+            if let id = selected {
+                Group {
+                    if id == 1 { PlayerStudy() }
+
+                    else { Experiment(id: id) }
+                }
+                .toolbar { Button("All studies") { selected = nil } }
+            } else {
+                List(titles.keys.sorted(), id: \.self) { id in
+                    Button(String(format: "%02d   ", id) + titles[id]!) { selected = id }
+                }.navigationTitle("Fieldnotes")
+            }
+        }.tint(.mint)
+    }
+}
+
+struct Cover: View {
+    let index: Int
+    var body: some View {
+        ZStack {
+            LinearGradient(colors: [[Color.indigo,.pink],[.blue,.teal],[.purple,.orange]][index % 3],
+                           startPoint: .topLeading, endPoint: .bottomTrailing)
+            GeometryReader { geo in
+                let d = min(geo.size.width, geo.size.height)
+                ZStack {
+                    Circle().fill(.yellow.opacity(0.92)).frame(width: d * 0.68)
+                    ForEach(0..<8) { i in
+                        Circle().stroke(.white.opacity(0.6), lineWidth: 1)
+                            .frame(width: d * (0.4 + Double(i) * 0.11))
+                            .offset(x: d * 0.24, y: d * 0.25)
+                    }
+                }.frame(width: geo.size.width, height: geo.size.height)
+            }
+        }.clipped().accessibilityHidden(true)
+    }
+}
+
+struct AdaptiveLibrary: View {
+    @SceneStorage("library.selection") var selection: Int?
+    var body: some View {
+        NavigationSplitView {
+            List(albums.indices, id: \.self, selection: $selection) { i in
+                NavigationLink(value: i) { Label(albums[i], systemImage: "waveform") }
+            }.navigationTitle("Library")
+        } detail: {
+            if let i = selection, albums.indices.contains(i) {
+                VStack { Cover(index: i).aspectRatio(1,contentMode: .fit)
+                    Text(albums[i]).font(.title) }.padding()
+            } else { Text("Select an album") }
+        }.task {
+            if recording {
+                for i in 0..<12 {
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                    selection = i.isMultiple(of: 2) ? 2 : nil
+                }
+            }
+        }
+    }
+}
+
+let recording = ProcessInfo.processInfo.environment["CAPTURE"] == "1"
+
+struct Experiment: View {
+    let id: Int
+    @SceneStorage("album") private var album = 0
+    @AppStorage("favorite") private var favorite = -1
+    @State private var open = false
+    @State private var marked = false
+    @State private var picker: PhotosPickerItem?
+    @State private var photo: UIImage?
+    @State private var message = "Select an image or try the sample artwork."
+    @Environment(\.accessibilityReduceMotion) var reduceMotion
+    @Environment(\.accessibilityReduceTransparency) var opaque
+    @Namespace private var namespace
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text(String(format:"FIELDNOTES    /    %02d",id)).font(.caption.monospaced().bold()).foregroundStyle(.mint)
+            Text(titles[id]!).font(.largeTitle.bold())
+            if id == 8 || id == 12 { EpisodeFeed(scopeStudy: id == 12) }
+            else {
+                ScrollView {
+                    VStack(spacing: 22) {
+                        ZStack(alignment: .bottom) {
+                            if let photo {
+                                Image(uiImage: photo).resizable().scaledToFit()
+                            } else { Cover(index: id == 5 ? album : (open ? 1 : 0)).frame(height: 300) }
+                            if id == 2 { glassButtons.padding(24) }
+                            if id == 4 {
+                                Button { open.toggle() } label: {
+                                    Label(open ? "Pause" : "Play", systemImage: open ? "pause.fill" : "play.fill")
+                                        .font(.title2.bold()).frame(maxWidth: .infinity,minHeight: 54)
+                                }.foregroundStyle(.white).playerSurface(solid: opaque || marked).padding()
+                            }
+                        }.clipShape(RoundedRectangle(cornerRadius: 28))
+                        if id == 2 {
+                            Text(marked ? "Saved to your library" : (open ? "Tap the bookmark to save." : "Expand the menu to save this album."))
+                            Toggle("Wide spacing",isOn: $markedSpacing)
+                        } else if id == 4 {
+                            Toggle("Solid controls",isOn: $marked)
+                            Text(opaque ? "Reduce Transparency is on" : "The button announces its next action.")
+                        } else if id == 5 {
+                            Text(albums[album]).font(.title2.bold())
+                            Button("Next album") { advance() }
+                            Button(favorite == album ? "Remove favorite" : "Save favorite") {
+                                favorite = favorite == album ? -1 : album
+                            }
+                            Text("Saved across launches · " + (albums.indices.contains(favorite) ? albums[favorite] : "None"))
+                        } else {
+                            PhotosPicker("Choose photo", selection: $picker, matching: .images)
+                            Button("Preview sample cover") { photo = nil; picker = nil; open.toggle(); message = "Built-in artwork" }
+                            Text(message)
+                        }
+                    }.buttonStyle(.bordered)
+                }
+            }
+        }.padding(22).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(Color(red:0.035,green:0.065,blue:0.11).ignoresSafeArea())
+            .task(id: picker) {
+                guard let item = picker else { return }
+                message = "Loading…"
+                do {
+                    guard let data = try await item.loadTransferable(type: Data.self),
+                          let thumbnail = await Self.thumbnail(data) else { throw CocoaError(.fileReadCorruptFile) }
+                    try Task.checkCancellation()
+                    photo = UIImage(cgImage: thumbnail)
+                    message = "Preview ready"
+                } catch { if !Task.isCancelled { message = "Could not load this image. Try another." } }
+            }
+            .task {
+                guard recording else { return }
+                for _ in 0..<20 {
+                    do { try await Task.sleep(for: .seconds(1.5)) } catch { return }
+                    if id == 5 { advance(); favorite = album }
+                    else if id == 2 { expand() }
+                    else if id == 7 { open.toggle(); message = "Built-in artwork" }
+                    else { expand(); marked.toggle() }
+                }
+            }
+    }
+    @State private var markedSpacing = false
+    func advance() { album = (album + 1) % albums.count }
+    func expand() { withAnimation(reduceMotion ? nil : .spring()) { open.toggle() } }
+    @ViewBuilder var glassButtons: some View {
+        if #available(iOS 26, *) {
+            GlassEffectContainer(spacing: 34) {
+                HStack(spacing: markedSpacing ? 50 : 12) {
+                    if open {
+                        Button { marked.toggle() } label: {
+                            Image(systemName: marked ? "bookmark.fill" : "bookmark").frame(width:44,height:44)
+                        }.accessibilityLabel(marked ? "Remove bookmark" : "Bookmark")
+                            .glassEffectID("save", in: namespace)
+                    }
+                    Button { expand() } label: {
+                        Image(systemName: open ? "xmark" : "plus").frame(width:44,height:44)
+                    }.accessibilityLabel(open ? "Close" : "Expand")
+                        .glassEffectID("menu", in: namespace)
+                }.buttonStyle(.glass).tint(.black)
+            }
+        } else {
+            Button(marked ? "Unsave" : "Save") { marked.toggle() }.buttonStyle(.borderedProminent)
+        }
+    }
+    nonisolated static func thumbnail(_ data: Data) async -> CGImage? {
+        guard let src = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(src,0,[
+            kCGImageSourceCreateThumbnailFromImageAlways:true,
+            kCGImageSourceCreateThumbnailWithTransform:true,
+            kCGImageSourceThumbnailMaxPixelSize:960
+        ] as CFDictionary)
+    }
+}
+
+final class Playback: ObservableObject { @Published var tick = 0 }
+struct Meter: View {
+    @ObservedObject var clock: Playback
+    var body: some View { Text("Elapsed  ·  \(clock.tick) s").monospacedDigit() }
+}
+struct EpisodeFeed: View {
+    let scopeStudy: Bool
+    @State private var clock = Playback()
+    @State private var broad = false
+    var body: some View {
+        VStack {
+            if scopeStudy {
+                Toggle("Observe in parent",isOn:$broad)
+                if broad { ParentFeed(clock: clock) }
+                else { Meter(clock:clock); Rows() }
+            } else {
+                Toggle("Build all rows",isOn:$broad)
+                Rows(eager:broad)
+            }
+        }.task {
+            guard scopeStudy else { return }
+            while !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(1)) } catch { return }
+                clock.tick += 1
+                if recording && clock.tick.isMultiple(of: 3) { broad.toggle() }
+            }
+        }
+    }
+}
+struct ParentFeed: View {
+    @ObservedObject var clock: Playback
+    var body: some View { Text("Elapsed  ·  \(clock.tick) s"); Rows() }
+}
+struct Rows: View {
+    var eager = false
+    var items: some View {
+        ForEach(0..<1000,id: \.self) { i in
+            HStack {
+                Cover(index:i).frame(width:54,height:54).clipShape(RoundedRectangle(cornerRadius:10))
+                Text(albums[i % albums.count]).bold()
+                Spacer()
+                Text(String(format:"#%04d",i+1)).font(.caption.monospaced()).foregroundStyle(.mint)
+            }.padding(.vertical,5).id(i)
+        }
+    }
+    var body: some View {
+        ScrollViewReader { proxy in
+            ScrollView {
+                if eager { VStack { items } } else { LazyVStack { items } }
+            }.task {
+                if recording {
+                    for target in stride(from: 6, through: 100, by: 6) {
+                        do { try await Task.sleep(for:.seconds(1.5)) } catch { return }
+                        withAnimation { proxy.scrollTo(target,anchor:.top) }
+                    }
+                }
+            }
         }
     }
 }

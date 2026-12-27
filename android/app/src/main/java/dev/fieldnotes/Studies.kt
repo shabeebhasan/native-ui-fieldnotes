@@ -1,0 +1,227 @@
+package dev.fieldnotes
+
+import android.content.Context
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Build
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.*
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.*
+import androidx.compose.ui.graphics.*
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.*
+
+private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
+    5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
+    9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey")
+private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
+private val mint = Color(0xFF80EDD1)
+private val navy = Color(0xFF0A1020)
+
+@Composable
+fun Studies(initial: Int, capture: Boolean) {
+    var id by rememberSaveable { mutableIntStateOf(initial.takeIf { it in titles } ?: 0) }
+    BackHandler(id != 0) { id = 0 }
+    Surface(Modifier.fillMaxSize(), color = navy, contentColor = Color.White) {
+        when(id) {
+            1,4 -> PlayerStudy()
+            6 -> Library()
+            else -> Column(Modifier.safeDrawingPadding().padding(22.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text("FIELDNOTES    /    %02d".format(id), color=mint, style=MaterialTheme.typography.labelLarge)
+                Text(titles[id] ?: "Native UI",style=MaterialTheme.typography.headlineLarge)
+                when(id) {
+                    3 -> Frost(capture)
+                    5 -> Selection()
+                    7 -> Picker()
+                    8 -> Episodes()
+                    9 -> Search(capture)
+                    10 -> Artwork(capture)
+                    11 -> Journey(capture)
+                    else -> LazyColumn { items(titles.keys.toList()) { key ->
+                        TextButton({ id = key },Modifier.fillMaxWidth()) { Text("%02d    ".format(key)+titles.getValue(key)) }
+                    } }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Cover(index:Int, modifier:Modifier) {
+    Canvas(modifier.clip(RoundedCornerShape(20.dp))) {
+        val pair = listOf(0xFF5B42D8 to 0xFFFF476A,0xFF0452AF to 0xFF16D6AA,0xFF9B3EB2 to 0xFFFF8620)[index%3]
+        drawRect(Brush.linearGradient(listOf(Color(pair.first),Color(pair.second))))
+        val d = size.minDimension
+        drawCircle(Color(0xFFFFDE66),d*.33f)
+        repeat(8) {
+            drawCircle(Color.White.copy(alpha=.72f),d*(.20f+it*.055f),center+Offset(d*.24f,d*.25f),
+                style=androidx.compose.ui.graphics.drawscope.Stroke(1.dp.toPx()))
+        }
+    }
+}
+
+@Composable
+private fun Frost(capture:Boolean) {
+    var mode by rememberSaveable { mutableIntStateOf(2) }
+    LaunchedEffect(capture) {
+        if(capture) for(i in listOf(0,1,2)) { delay(1600);mode=i }
+    }
+    val blur = if(Build.VERSION.SDK_INT >= 31) Modifier.blur(10.dp) else Modifier
+    Box(Modifier.fillMaxWidth().height(300.dp).clip(RoundedCornerShape(20.dp))
+        .then(if(mode==0) blur else Modifier)) {
+        Cover(0,Modifier.matchParentSize().then(if(mode==1) blur else Modifier))
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(16.dp)
+            .background(navy.copy(alpha=if(mode==2 || Build.VERSION.SDK_INT<31) 1f else .74f),
+                RoundedCornerShape(18.dp)).padding(18.dp)) {
+            Text("Afterglow",style=MaterialTheme.typography.titleLarge)
+            Text("01:24    /    03:50",color=mint)
+        }
+    }
+    Text(if(Build.VERSION.SDK_INT<31) "Solid fallback · Android 11 or earlier" else "Choose a layer to filter")
+    Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
+        listOf("Whole","Cover","Solid").forEachIndexed { i,s ->
+            FilterChip(mode==i,{mode=i},{Text(s)})
+        }
+    }
+}
+
+@Composable
+private fun Selection() {
+    val prefs=LocalContext.current.getSharedPreferences("library",Context.MODE_PRIVATE)
+    var current by rememberSaveable { mutableIntStateOf(0) }
+    var saved by remember { mutableIntStateOf(prefs.getInt("favorite",-1)) }
+    Cover(current,Modifier.fillMaxWidth().height(250.dp))
+    Text(albums[current])
+    Button({current=(current+1)%albums.size}) { Text("Next album") }
+    Button({saved=current;prefs.edit().putInt("favorite",saved).apply()}) { Text("Save favorite") }
+    Text("Saved · "+(albums.getOrNull(saved)?:"None"))
+}
+
+@Composable
+private fun Library() {
+    var selected by rememberSaveable { mutableIntStateOf(0) }
+    NavigationSuiteScaffold(navigationSuiteItems={
+        albums.take(3).forEachIndexed { index,title ->
+            item(selected=selected==index,onClick={selected=index},icon={Text("0${index+1}")},label={Text(title)})
+        }
+    }) {
+        Column(Modifier.safeDrawingPadding().padding(24.dp)) {
+            Text(albums[selected],style=MaterialTheme.typography.headlineMedium)
+            Cover(selected,Modifier.padding(top=20.dp).fillMaxWidth().height(280.dp))
+        }
+    }
+}
+
+@Composable
+private fun Picker() {
+    val resolver=LocalContext.current.contentResolver
+    var uri by remember { mutableStateOf<Uri?>(null) }
+    var image by remember { mutableStateOf<ImageBitmap?>(null) }
+    var status by remember { mutableStateOf("Choose artwork") }
+    val picker=rememberLauncherForActivityResult(PickVisualMedia()) { if(it!=null) uri=it }
+    LaunchedEffect(uri) {
+        val source=uri ?: return@LaunchedEffect
+        status="Loading…"
+        try {
+            image=withContext(Dispatchers.IO) {
+                val opts=BitmapFactory.Options().apply { inJustDecodeBounds=true }
+                resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it,null,opts) }
+                opts.inJustDecodeBounds=false
+                while(maxOf(opts.outWidth,opts.outHeight)/opts.inSampleSize>1200) opts.inSampleSize*=2
+                resolver.openInputStream(source)?.use { BitmapFactory.decodeStream(it,null,opts) }?.asImageBitmap()
+            }
+            status=if(image==null) "Cannot read image" else "Preview ready"
+        } catch(e:CancellationException) { throw e } catch(e:Exception) { status="Try another photo" }
+    }
+    image?.let { Image(it,"Album preview",Modifier.height(260.dp)) }
+    Text(status)
+    Button({picker.launch(PickVisualMediaRequest(PickVisualMedia.ImageOnly))}) { Text("Choose photo") }
+}
+
+@Composable
+private fun Episodes() {
+    var eager by rememberSaveable { mutableStateOf(false) }
+    TextButton({eager=!eager}) { Text(if(eager) "Use lazy rows" else "Build all rows") }
+    if(eager) Column(Modifier.verticalScroll(rememberScrollState())) { repeat(1000) { Episode(it) } }
+    else LazyColumn { items(1000,key={it}) { Episode(it) } }
+}
+@Composable
+private fun Episode(i:Int) {
+    Row(Modifier.fillMaxWidth().padding(vertical=6.dp),verticalAlignment=Alignment.CenterVertically) {
+        Cover(i,Modifier.size(64.dp))
+        Text(albums[i%albums.size],Modifier.padding(start=14.dp).weight(1f))
+        Text("#%04d".format(i+1),color=mint)
+    }
+}
+
+@Composable
+private fun Search(capture:Boolean) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var results by remember { mutableStateOf(albums) }
+    var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(capture) {
+        if(capture) { delay(1200);query="a";delay(320);query="blue";delay(1700);query="night" }
+    }
+    LaunchedEffect(query) {
+        val key=query.trim()
+        busy=key.isNotEmpty()
+        if(busy) delay(if(key.length==1) 2200 else 450)
+        ensureActive()
+        results=albums.filter { it.contains(key,true) }
+        busy=false
+    }
+    OutlinedTextField(query,{query=it},label={Text("Find an album")},singleLine=true,modifier=Modifier.fillMaxWidth())
+    if(busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+    else if(results.isEmpty()) Text("No matches")
+    else LazyColumn { items(results,key={it}) { Episode(albums.indexOf(it)) } }
+}
+
+@OptIn(ExperimentalSharedTransitionApi::class)
+@Composable
+private fun Artwork(capture:Boolean) {
+    var selected by rememberSaveable { mutableStateOf<Int?>(null) }
+    BackHandler(selected!=null) { selected=null }
+    LaunchedEffect(capture) { if(capture) { delay(1500);selected=1;delay(2400);selected=null } }
+    SharedTransitionLayout {
+        AnimatedContent(selected,label="cover") { detail ->
+            Column(verticalArrangement=Arrangement.spacedBy(14.dp)) {
+                for(i in if(detail==null) listOf(0,1,2) else listOf(detail)) {
+                    Cover(i,Modifier.sharedElement(rememberSharedContentState("art-$i"),this@AnimatedContent,
+                        boundsTransform={_,_-> tween(520) }).fillMaxWidth()
+                        .height(if(detail==null) 108.dp else 320.dp)
+                        .clickable { selected=if(detail==null) i else null }
+                        .semantics { contentDescription=albums[i] })
+                    Text(albums[i],style=MaterialTheme.typography.titleMedium)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Journey(capture:Boolean) {
+    val list=rememberLazyListState()
+    LaunchedEffect(capture) {
+        if(capture) { delay(1300); list.animateScrollToItem(12);delay(1600);list.animateScrollToItem(30) }
+    }
+    Text("Library   /   1,000 tracks",color=mint)
+    LazyColumn(state=list) { items(1000,key={it}) { Episode(it) } }
+}

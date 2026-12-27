@@ -30,12 +30,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { MaterialTheme(colorScheme = darkColorScheme()) { PlayerStudy() } }
+        setContent { MaterialTheme(colorScheme = darkColorScheme()) { Studies(intent.getIntExtra("lab",0),intent.getBooleanExtra("capture",false)) } }
     }
 }
 
 @Composable
-private fun PlayerStudy() {
+fun PlayerStudy() {
     var solid by rememberSaveable { mutableStateOf(false) }
     var playing by rememberSaveable { mutableStateOf(false) }
     val ink = Color(0xFF101329)

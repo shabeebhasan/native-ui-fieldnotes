@@ -26,3 +26,16 @@ dependencies {
     implementation 'androidx.compose.material3:material3'
     implementation 'androidx.compose.material:material-icons-core'
 }
+dependencies {
+    implementation 'androidx.compose.animation:animation'
+    implementation 'androidx.compose.material3:material3-adaptive-navigation-suite'
+    implementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+}
+android.buildTypes {
+    benchmark {
+        initWith release
+        debuggable false
+        signingConfig android.signingConfigs.debug
+        matchingFallbacks = ['release']
+    }
+}
