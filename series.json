@@ -174,5 +174,23 @@
     "date": "2026-12-28",
     "source": "15-swiftui-empty-library-search-results.md",
     "ready": true
+  },
+  {
+    "number": 16,
+    "issue": 16,
+    "platform": "android",
+    "title": "Keep expanded rows with their albums in a Compose LazyColumn",
+    "slug": "compose-lazycolumn-stable-keys",
+    "description": "Fix misplaced row state after reordering a Jetpack Compose LazyColumn. Use stable item keys, rememberSaveable and a three-tap test with an album queue.",
+    "question": "Why does the wrong row expand after a queue changes order?",
+    "demo": "Move the first album to the end and follow album #52 through the queue.",
+    "test": "Check that the open track count stays under Blue hour at all three positions.",
+    "caption": "Blue hour keeps its twelve tracks visible as the queue rotates on the Android emulator.",
+    "sources": [
+      "https://developer.android.com/develop/ui/compose/lists#item-keys"
+    ],
+    "date": "2026-12-29",
+    "source": "16-compose-lazycolumn-stable-keys.md",
+    "ready": true
   }
 ]

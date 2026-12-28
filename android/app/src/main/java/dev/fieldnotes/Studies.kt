@@ -30,7 +30,8 @@ import kotlinx.coroutines.*
 
 private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
     5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
-    9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters")
+    9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters",
+    16 to "Reorder the queue")
 private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
 private val mint = Color(0xFF80EDD1)
 private val navy = Color(0xFF0A1020)
@@ -56,6 +57,7 @@ fun Studies(initial: Int, capture: Boolean) {
                     10 -> Artwork(capture)
                     11 -> Journey(capture)
                     14 -> FilterStudy(capture)
+                    16 -> QueueStudy(capture)
                     else -> LazyColumn { items(titles.keys.toList()) { key ->
                         TextButton({ id = key },Modifier.fillMaxWidth()) { Text("%02d    ".format(key)+titles.getValue(key)) }
                     } }
@@ -266,5 +268,47 @@ private fun FilterStudy(capture: Boolean) {
             }
         }
         Text("Choose a genre and resize the panel. The selected chip follows its label.")
+    }
+}
+
+private data class QueueAlbum(val id: Long, val name: String, val tracks: Int)
+
+@Composable
+private fun QueueStudy(capture: Boolean) {
+    val catalog = remember {
+        listOf(QueueAlbum(41, "Afterglow", 8), QueueAlbum(52, "Blue hour", 12),
+            QueueAlbum(63, "Low tide", 9))
+    }
+    var offset by rememberSaveable { mutableIntStateOf(0) }
+    fun rotate() { offset = (offset + 1) % catalog.size }
+    val queue = catalog.drop(offset) + catalog.take(offset)
+    LaunchedEffect(capture) {
+        if (capture) repeat(60) {
+            delay(2000)
+            rotate()
+        }
+    }
+    Button(onClick = { rotate() }, colors = ButtonDefaults.buttonColors(
+        containerColor = mint, contentColor = navy)) { Text("Move first to end") }
+    Text("Tap any album to show its track count. Move the queue and follow the open row.")
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        itemsIndexed(queue, key = { _, album -> album.id }) { index, album ->
+            var open by rememberSaveable { mutableStateOf(index == 1) }
+            Column(Modifier.fillMaxWidth()
+                .background(if (open) Color(0xFF124340) else Color(0xFF19243A),
+                    RoundedCornerShape(18.dp))
+                .clickable(onClickLabel = if (open) "Hide details" else "Show details") {
+                    open = !open
+                }.padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Text("0${index + 1}", color = mint)
+                    Cover(catalog.indexOf(album), Modifier.size(54.dp))
+                    Text(album.name, style = MaterialTheme.typography.titleMedium)
+                }
+                if (open) Text("${album.tracks} tracks  ·  Album #${album.id}",
+                    Modifier.padding(top = 12.dp), color = mint)
+            }
+        }
     }
 }

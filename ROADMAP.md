@@ -151,3 +151,13 @@ Keep the query in place while removing and restoring the sample records.
 **Acceptance check** — Check whitespace, duplicate titles, mixed case, a miss, empty data and recovery.
 
 [Reference 1](https://developer.apple.com/documentation/swiftui/contentunavailableview/search%28text%3A%29)
+
+## 16 · Keep expanded rows with their albums in a Compose LazyColumn
+
+Why does the wrong row expand after a queue changes order?
+
+Move the first album to the end and follow album #52 through the queue.
+
+**Acceptance check** — Check that the open track count stays under Blue hour at all three positions.
+
+[Reference 1](https://developer.android.com/develop/ui/compose/lists#item-keys)
