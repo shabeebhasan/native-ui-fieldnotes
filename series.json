@@ -118,5 +118,43 @@
     "source": "12-swiftui-instruments-view-updates.md",
     "ready": true,
     "date": "2026-12-27"
+  },
+  {
+    "number": 13,
+    "platform": "ios",
+    "slug": "swiftui-viewthatfits-adaptive-buttons",
+    "title": "Keep SwiftUI buttons visible when a title gets longer",
+    "description": "Use SwiftUI ViewThatFits to move a Save button below a long title. Try two layouts, a width slider and a saved state that survives each change.",
+    "caption": "The album panel switches between a row and a stack. Watch the saved bookmark stay selected at 190 points.",
+    "source": "13-swiftui-viewthatfits-adaptive-buttons.md",
+    "ready": true,
+    "date": "2026-12-27",
+    "issue": 13,
+    "question": "How can an action stay readable when the album name grows?",
+    "demo": "Compare the same saved action at two widths and with a long title.",
+    "test": "Check the filled bookmark survives the change from a horizontal to a vertical layout.",
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/viewthatfits",
+      "https://developer.apple.com/documentation/swiftui/view/fixedsize%28horizontal%3Avertical%3A%29"
+    ]
+  },
+  {
+    "number": 14,
+    "issue": 14,
+    "platform": "android",
+    "slug": "jetpack-compose-flowrow-filter-chips",
+    "title": "Wrap filter chips in Jetpack Compose with FlowRow",
+    "description": "Make Android filter chips wrap across narrow screens. Use FlowRow, test modifier order and keep one genre selected as the panel changes width.",
+    "question": "How can filter chips stay visible as the available width changes?",
+    "demo": "Wrap six different genre names in a resizable panel.",
+    "test": "Confirm the selected chip follows its label and remains visible as the panel narrows.",
+    "sources": [
+      "https://developer.android.com/develop/ui/compose/layouts/flow",
+      "https://developer.android.com/develop/ui/compose/layouts/constraints-modifiers"
+    ],
+    "caption": "Six filter chips wrap at different widths on Android. Jazz stays selected as the slider moves.",
+    "date": "2026-12-28",
+    "source": "14-jetpack-compose-flowrow-filter-chips.md",
+    "ready": true
   }
 ]

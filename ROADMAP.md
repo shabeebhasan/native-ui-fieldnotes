@@ -121,3 +121,23 @@ Compare broad state reads and a local observation boundary using an Instruments 
 **Acceptance check** — Publish the minimal code diff and traces with identical scrolling and playback inputs.
 
 [Apple · creating-performant-scrollable-stacks](https://developer.apple.com/documentation/swiftui/creating-performant-scrollable-stacks)
+
+## 13 · Keep SwiftUI buttons visible when a title gets longer
+
+How can an action stay readable when the album name grows?
+
+Compare the same saved action at two widths and with a long title.
+
+**Acceptance check** — Check the filled bookmark survives the change from a horizontal to a vertical layout.
+
+[Reference 1](https://developer.apple.com/documentation/swiftui/viewthatfits) · [Reference 2](https://developer.apple.com/documentation/swiftui/view/fixedsize%28horizontal%3Avertical%3A%29)
+
+## 14 · Wrap filter chips in Jetpack Compose with FlowRow
+
+How can filter chips stay visible as the available width changes?
+
+Wrap six different genre names in a resizable panel.
+
+**Acceptance check** — Confirm the selected chip follows its label and remains visible as the panel narrows.
+
+[Reference 1](https://developer.android.com/develop/ui/compose/layouts/flow) · [Reference 2](https://developer.android.com/develop/ui/compose/layouts/constraints-modifiers)

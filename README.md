@@ -37,6 +37,8 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 10 · Android | [Shared element transitions for album art in Compose](https://shabeeb.baydot.net/blog/compose-shared-element-album-art/) | [Markdown](articles/10-compose-shared-element-album-art.md) | [Watch](media/10.mp4) · [Still](media/10.webp) |
 | 11 · Android | [Measure Android startup with a Baseline Profile](https://shabeeb.baydot.net/blog/android-baseline-profile-startup-macrobenchmark/) | [Markdown](articles/11-android-baseline-profile-startup-macrobenchmark.md) | [Watch](media/11.mp4) · [Still](media/11.webp) |
 | 12 · iOS | [Trace SwiftUI view updates with Instruments](https://shabeeb.baydot.net/blog/swiftui-instruments-view-updates/) | [Markdown](articles/12-swiftui-instruments-view-updates.md) | [Watch](media/12.mp4) · [Still](media/12.webp) |
+| 13 · iOS | [Keep SwiftUI buttons visible when a title gets longer](https://shabeeb.baydot.net/blog/swiftui-viewthatfits-adaptive-buttons/) | [Markdown](articles/13-swiftui-viewthatfits-adaptive-buttons.md) | [Watch](media/13.mp4) · [Still](media/13.webp) |
+| 14 · Android | [Wrap filter chips in Jetpack Compose with FlowRow](https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/) | [Markdown](articles/14-jetpack-compose-flowrow-filter-chips.md) | [Watch](media/14.mp4) · [Still](media/14.webp) |
 
 ## Reproduce a recording
 

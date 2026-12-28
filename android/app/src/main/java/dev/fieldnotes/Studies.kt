@@ -30,7 +30,7 @@ import kotlinx.coroutines.*
 
 private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
     5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
-    9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey")
+    9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters")
 private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
 private val mint = Color(0xFF80EDD1)
 private val navy = Color(0xFF0A1020)
@@ -55,6 +55,7 @@ fun Studies(initial: Int, capture: Boolean) {
                     9 -> Search(capture)
                     10 -> Artwork(capture)
                     11 -> Journey(capture)
+                    14 -> FilterStudy(capture)
                     else -> LazyColumn { items(titles.keys.toList()) { key ->
                         TextButton({ id = key },Modifier.fillMaxWidth()) { Text("%02d    ".format(key)+titles.getValue(key)) }
                     } }
@@ -224,4 +225,46 @@ private fun Journey(capture:Boolean) {
     }
     Text("Library   /   1,000 tracks",color=mint)
     LazyColumn(state=list) { items(1000,key={it}) { Episode(it) } }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun FilterStudy(capture: Boolean) {
+    val genres = listOf("Ambient", "Soul", "Indie rock", "Jazz", "Electronic", "Field recordings")
+    var selected by rememberSaveable { mutableStateOf("Jazz") }
+    var width by rememberSaveable { mutableFloatStateOf(340f) }
+    LaunchedEffect(capture) {
+        if (capture) repeat(12) {
+            for (limit in listOf(340f, 230f, 180f, 270f)) {
+                width = limit
+                delay(2000)
+            }
+        }
+    }
+    Column(Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text("Listening mode  ·  $selected", color = mint)
+        Text("Width limit  ·  ${width.toInt()} dp")
+        Slider(value = width, onValueChange = { width = it },
+            valueRange = 180f..340f, steps = 15,
+            modifier = Modifier.semantics { contentDescription = "Filter panel width" })
+        FlowRow(
+            modifier = Modifier.widthIn(max = width.dp).fillMaxWidth()
+                .background(Color(0xFF19243A), RoundedCornerShape(20.dp)).padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            genres.forEach { genre ->
+                FilterChip(
+                    selected = genre == selected,
+                    onClick = { selected = genre },
+                    label = { Text(genre) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = mint, selectedLabelColor = navy
+                    )
+                )
+            }
+        }
+        Text("Choose a genre and resize the panel. The selected chip follows its label.")
+    }
 }

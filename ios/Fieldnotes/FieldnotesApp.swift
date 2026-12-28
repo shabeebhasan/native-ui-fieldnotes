@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -93,6 +93,7 @@ struct Lab: View {
             if let id = selected {
                 Group {
                     if id == 1 { PlayerStudy() }
+                    else if id == 13 { FitStudy() }
 
                     else { Experiment(id: id) }
                 }
@@ -318,6 +319,76 @@ struct Rows: View {
                         do { try await Task.sleep(for:.seconds(1.5)) } catch { return }
                         withAnimation { proxy.scrollTo(target,anchor:.top) }
                     }
+                }
+            }
+        }
+    }
+}
+
+struct FitStudy: View {
+    @State private var width = 320.0
+    @State private var longTitle = false
+    @State private var saved = false
+
+    private var title: String {
+        longTitle ? "Afterglow · Live at the old observatory" : "Afterglow"
+    }
+
+    private var bookmark: some View {
+        Button { saved.toggle() } label: {
+            Label(saved ? "Saved" : "Save", systemImage: saved ? "bookmark.fill" : "bookmark")
+                .font(.subheadline.bold()).padding(.horizontal, 12).frame(minHeight: 44)
+                .background(Color.mint, in: Capsule()).foregroundStyle(.black)
+        }
+    }
+
+    private var panel: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 16) {
+                Text(title).lineLimit(1)
+                bookmark
+            }
+            .fixedSize(horizontal: true, vertical: false)
+
+            VStack(alignment: .leading, spacing: 12) {
+                Text(title).fixedSize(horizontal: false, vertical: true)
+                bookmark
+            }
+        }
+        .font(.headline)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Color.white.opacity(0.09), in: RoundedRectangle(cornerRadius: 20))
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("FIELDNOTES    /    13").font(.caption.monospaced().bold()).foregroundStyle(.mint)
+                Text("Room for words").font(.largeTitle.bold())
+                VStack(spacing: 12) {
+                    Cover(index: longTitle ? 1 : 0).frame(height: 152)
+                        .clipShape(RoundedRectangle(cornerRadius: 20))
+                    panel
+                }.frame(maxWidth: width).frame(maxWidth: .infinity)
+                Text("Width limit  ·  \(Int(width)) pt").font(.subheadline.monospaced())
+                Slider(value: $width, in: 170...340, step: 10)
+                    .accessibilityLabel("Panel width limit")
+                Toggle("Long album title", isOn: $longTitle)
+                Text("Save the album, then narrow the panel. The same action moves below the title.")
+                    .font(.callout).foregroundStyle(.secondary)
+            }.padding(22)
+        }
+        .background(Color(red: 0.035, green: 0.065, blue: 0.11).ignoresSafeArea())
+        .task {
+            guard recording else { return }
+            for _ in 0..<6 {
+                for (limit, long, mark) in [(330.0,false,false),(330.0,false,true),
+                                             (190.0,false,true),(330.0,true,true),(330.0,false,true)] {
+                    width = limit
+                    longTitle = long
+                    saved = mark
+                    do { try await Task.sleep(for: .seconds(1.6)) } catch { return }
                 }
             }
         }
