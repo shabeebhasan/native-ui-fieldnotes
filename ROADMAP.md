@@ -141,3 +141,13 @@ Wrap six different genre names in a resizable panel.
 **Acceptance check** — Confirm the selected chip follows its label and remains visible as the panel narrows.
 
 [Reference 1](https://developer.android.com/develop/ui/compose/layouts/flow) · [Reference 2](https://developer.android.com/develop/ui/compose/layouts/constraints-modifiers)
+
+## 15 · Empty library or no matches in SwiftUI?
+
+Which action should a SwiftUI list offer when the last row disappears?
+
+Keep the query in place while removing and restoring the sample records.
+
+**Acceptance check** — Check whitespace, duplicate titles, mixed case, a miss, empty data and recovery.
+
+[Reference 1](https://developer.apple.com/documentation/swiftui/contentunavailableview/search%28text%3A%29)

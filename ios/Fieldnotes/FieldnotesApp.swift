@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -94,6 +94,7 @@ struct Lab: View {
                 Group {
                     if id == 1 { PlayerStudy() }
                     else if id == 13 { FitStudy() }
+                    else if id == 15 { LibrarySearchStudy() }
 
                     else { Experiment(id: id) }
                 }
@@ -389,6 +390,84 @@ struct FitStudy: View {
                     longTitle = long
                     saved = mark
                     do { try await Task.sleep(for: .seconds(1.6)) } catch { return }
+                }
+            }
+        }
+    }
+}
+
+enum LibraryResult: Equatable {
+    case emptyLibrary
+    case noMatches(String)
+    case matches([Int])
+
+    static func resolve(_ titles: [String], query: String) -> LibraryResult {
+        guard !titles.isEmpty else { return .emptyLibrary }
+        let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ids = titles.indices.filter {
+            term.isEmpty || titles[$0].localizedCaseInsensitiveContains(term)
+        }
+        return ids.isEmpty ? .noMatches(term) : .matches(ids)
+    }
+}
+
+struct LibrarySearchStudy: View {
+    @State private var containsAlbums = true
+    @State private var query = ""
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("FIELDNOTES    /    15").font(.caption.monospaced().bold()).foregroundStyle(.mint)
+                Text("Record shelf").font(.largeTitle.bold())
+                TextField("Find an album", text: $query)
+                    .textFieldStyle(.roundedBorder)
+                    .autocorrectionDisabled()
+                    .accessibilityLabel("Find an album")
+                Toggle("Include sample albums", isOn: $containsAlbums)
+                Divider()
+                switch LibraryResult.resolve(containsAlbums ? albums : [], query: query) {
+                case .emptyLibrary:
+                    VStack(spacing: 16) {
+                        Image(systemName: "square.stack.3d.up").font(.largeTitle).foregroundStyle(.mint)
+                        Text("Your shelf is empty").font(.title2.bold())
+                        Text("Add the sample collection to start browsing.")
+                            .foregroundStyle(.secondary)
+                        Button("Add sample albums") {
+                            containsAlbums = true
+                            query = ""
+                        }.buttonStyle(.borderedProminent)
+                    }
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity).padding(.top, 32)
+                case .noMatches(let term):
+                    VStack(spacing: 12) {
+                        if #available(iOS 17.0, *) {
+                            ContentUnavailableView.search(text: term)
+                        } else {
+                            Text("No matches for “\(term)”").font(.headline)
+                        }
+                        Button("Clear search") { query = "" }.buttonStyle(.bordered)
+                    }.frame(maxWidth: .infinity).padding(.top, 16)
+                case .matches(let ids):
+                    ForEach(ids, id: \.self) { index in
+                        HStack(spacing: 14) {
+                            Cover(index: index).frame(width: 58, height: 58)
+                                .clipShape(RoundedRectangle(cornerRadius: 14))
+                            Text(albums[index]).font(.headline)
+                        }
+                    }
+                }
+            }.padding(22)
+        }
+        .background(Color(red: 0.035, green: 0.065, blue: 0.11).ignoresSafeArea())
+        .task {
+            guard recording else { return }
+            for _ in 0..<16 {
+                for (loaded, input) in [(true,""),(true,"blue"),(true,"cobalt"),(false,"cobalt")] {
+                    containsAlbums = loaded
+                    query = input
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
                 }
             }
         }

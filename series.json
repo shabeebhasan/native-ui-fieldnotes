@@ -156,5 +156,23 @@
     "date": "2026-12-28",
     "source": "14-jetpack-compose-flowrow-filter-chips.md",
     "ready": true
+  },
+  {
+    "number": 15,
+    "issue": 15,
+    "platform": "ios",
+    "title": "Empty library or no matches in SwiftUI?",
+    "slug": "swiftui-empty-library-search-results",
+    "description": "Choose the right SwiftUI empty state for a missing collection or a failed search. Test both recovery actions with a small album library and ContentUnavailableView.",
+    "question": "Which action should a SwiftUI list offer when the last row disappears?",
+    "demo": "Keep the query in place while removing and restoring the sample records.",
+    "test": "Check whitespace, duplicate titles, mixed case, a miss, empty data and recovery.",
+    "caption": "The same search for cobalt offers Clear search on a populated shelf and Add sample albums on an empty one.",
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/contentunavailableview/search%28text%3A%29"
+    ],
+    "date": "2026-12-28",
+    "source": "15-swiftui-empty-library-search-results.md",
+    "ready": true
   }
 ]
