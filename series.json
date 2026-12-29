@@ -192,5 +192,23 @@
     "date": "2026-12-29",
     "source": "16-compose-lazycolumn-stable-keys.md",
     "ready": true
+  },
+  {
+    "number": 17,
+    "issue": 17,
+    "platform": "ios",
+    "slug": "swiftui-safeareainset-bottom-bar",
+    "title": "Keep the last SwiftUI row visible with safeAreaInset",
+    "description": "Fix a SwiftUI ScrollView whose last row disappears under a bottom button. Compare overlay and safeAreaInset with a compact and an expanded player bar.",
+    "question": "How can a bottom bar grow without covering the last track?",
+    "demo": "Switch between an overlay and two inset heights while viewing the end of a twelve-track queue.",
+    "test": "Check that track 12 and its END marker appear above both inset heights.",
+    "caption": "Track 12 disappears behind the overlay and stays visible above both sizes of the inset bar in the iOS simulator.",
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/view/safeareainset%28edge%3Aalignment%3Aspacing%3Acontent%3A%29-4s51l"
+    ],
+    "date": "2026-12-29",
+    "source": "17-swiftui-safeareainset-bottom-bar.md",
+    "ready": true
   }
 ]

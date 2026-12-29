@@ -161,3 +161,13 @@ Move the first album to the end and follow album #52 through the queue.
 **Acceptance check** — Check that the open track count stays under Blue hour at all three positions.
 
 [Reference 1](https://developer.android.com/develop/ui/compose/lists#item-keys)
+
+## 17 · Keep the last SwiftUI row visible with safeAreaInset
+
+How can a bottom bar grow without covering the last track?
+
+Switch between an overlay and two inset heights while viewing the end of a twelve-track queue.
+
+**Acceptance check** — Check that track 12 and its END marker appear above both inset heights.
+
+[Reference 1](https://developer.apple.com/documentation/swiftui/view/safeareainset%28edge%3Aalignment%3Aspacing%3Acontent%3A%29-4s51l)

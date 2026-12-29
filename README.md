@@ -41,6 +41,7 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 14 · Android | [Wrap filter chips in Jetpack Compose with FlowRow](https://shabeeb.baydot.net/blog/jetpack-compose-flowrow-filter-chips/) | [Markdown](articles/14-jetpack-compose-flowrow-filter-chips.md) | [Watch](media/14.mp4) · [Still](media/14.webp) |
 | 15 · iOS | [Empty library or no matches in SwiftUI?](https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/) | [Markdown](articles/15-swiftui-empty-library-search-results.md) | [Watch](media/15.mp4) · [Still](media/15.webp) |
 | 16 · Android | [Keep expanded rows with their albums in a Compose LazyColumn](https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/) | [Markdown](articles/16-compose-lazycolumn-stable-keys.md) | [Watch](media/16.mp4) · [Still](media/16.webp) |
+| 17 · iOS | [Keep the last SwiftUI row visible with safeAreaInset](https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/) | [Markdown](articles/17-swiftui-safeareainset-bottom-bar.md) | [Watch](media/17.mp4) · [Still](media/17.webp) |
 
 ## Reproduce a recording
 

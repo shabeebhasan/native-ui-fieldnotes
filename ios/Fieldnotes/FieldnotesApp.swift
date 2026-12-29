@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -95,6 +95,7 @@ struct Lab: View {
                     if id == 1 { PlayerStudy() }
                     else if id == 13 { FitStudy() }
                     else if id == 15 { LibrarySearchStudy() }
+                    else if id == 17 { BottomBarStudy() }
 
                     else { Experiment(id: id) }
                 }
@@ -471,5 +472,85 @@ struct LibrarySearchStudy: View {
                 }
             }
         }
+    }
+}
+
+struct BottomBarStudy: View {
+    enum Mode: String, CaseIterable {
+        case overlay = "Overlay", inset = "Inset", expanded = "Tall inset"
+    }
+    @State private var mode = Mode.inset
+    @State private var saved = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text("FIELDNOTES    /    17").font(.caption.monospaced().bold()).foregroundStyle(.mint)
+            Text("End of the queue").font(.largeTitle.bold())
+            Picker("Bar placement", selection: $mode) {
+                ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+            }.pickerStyle(.segmented)
+            Text("Can you reach Sundial, track 12?").foregroundStyle(.secondary)
+            ScrollViewReader { proxy in
+                Group {
+                    if mode == .overlay {
+                        tracks.overlay(alignment: .bottom) { bar }
+                    } else {
+                        tracks.safeAreaInset(edge: .bottom, spacing: 0) { bar }
+                    }
+                }
+                .task(id: mode) {
+                    do { try await Task.sleep(for: .milliseconds(100)) } catch { return }
+                    proxy.scrollTo(11, anchor: .bottom)
+                }
+            }
+            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 20))
+            .clipShape(RoundedRectangle(cornerRadius: 20))
+        }
+        .padding(20)
+        .background(Color(red: 0.035, green: 0.065, blue: 0.11).ignoresSafeArea())
+        .task {
+            guard recording else { return }
+            for _ in 0..<20 {
+                for next in Mode.allCases {
+                    mode = next
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                }
+            }
+        }
+    }
+
+    private var tracks: some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                ForEach(0..<12, id: \.self) { i in
+                    HStack(spacing: 12) {
+                        Text(String(format: "%02d", i + 1)).font(.caption.monospaced())
+                        Cover(index: i % albums.count).frame(width: 40, height: 40)
+                            .clipShape(RoundedRectangle(cornerRadius: 10))
+                        Text(albums[i % albums.count]).font(.headline)
+                        Spacer()
+                        if i == 11 { Text("END").font(.caption.bold()) }
+                    }
+                    .padding(14)
+                    .foregroundStyle(i == 11 ? Color.mint : Color.white)
+                    .background(Color.mint.opacity(i == 11 ? 0.15 : 0))
+                    .id(i)
+                }
+            }
+        }
+    }
+
+    private var bar: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if mode == .expanded {
+                Text("Side B").font(.title2.bold())
+                Text("Tracks 7–12  ·  Evening session")
+            }
+            Button(saved ? "Remove saved queue" : "Save queue") { saved.toggle() }
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(.black).font(.headline)
+        }
+        .padding(12).foregroundStyle(.black)
+        .background(Color.mint)
     }
 }
