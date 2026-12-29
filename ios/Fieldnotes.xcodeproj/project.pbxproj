@@ -9,12 +9,26 @@
 /* Begin PBXBuildFile section */
 		0D50C62B0F1F9ADA0DBE4818 /* FieldnotesApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A929D4CE64FF890AB375870A /* FieldnotesApp.swift */; };
 		227947172EE808152681C536 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A4F6C52F226B33674274C43 /* Foundation.framework */; };
+		2FD8C726D4025728AF6D2DD9 /* shadow.png in Resources */ = {isa = PBXBuildFile; fileRef = 3E051FDCF919A0BCEFA837FC /* shadow.png */; };
+		94EB70B83E0480DB394EEBCD /* street.png in Resources */ = {isa = PBXBuildFile; fileRef = ADA94EEF967B7E60410F4D2E /* street.png */; };
+		953073EEB609C18352F5658A /* wheel.png in Resources */ = {isa = PBXBuildFile; fileRef = 7DA130D78CE62E3B5487C67D /* wheel.png */; };
+		C479B52742BB810603EEA349 /* town.png in Resources */ = {isa = PBXBuildFile; fileRef = 50BEC01387EE1410304DC6FC /* town.png */; };
+		D4615D8D8767FEBDC0122572 /* scarf.png in Resources */ = {isa = PBXBuildFile; fileRef = 6F27E9639E48DF07B985A240 /* scarf.png */; };
+		E09274CBA9BF077D363E2E4C /* sky.png in Resources */ = {isa = PBXBuildFile; fileRef = F3562FBA1C5D27268718EA18 /* sky.png */; };
+		F0CC91C19B8E9BA50D066845 /* rider.png in Resources */ = {isa = PBXBuildFile; fileRef = 05377B44E3D5192B948902A7 /* rider.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		05377B44E3D5192B948902A7 /* rider.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = rider.png; path = ../rider/art/rider.png; sourceTree = "<group>"; };
 		0A4F6C52F226B33674274C43 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		3E051FDCF919A0BCEFA837FC /* shadow.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = shadow.png; path = ../rider/art/shadow.png; sourceTree = "<group>"; };
+		50BEC01387EE1410304DC6FC /* town.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = town.png; path = ../rider/art/town.png; sourceTree = "<group>"; };
+		6F27E9639E48DF07B985A240 /* scarf.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = scarf.png; path = ../rider/art/scarf.png; sourceTree = "<group>"; };
+		7DA130D78CE62E3B5487C67D /* wheel.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = wheel.png; path = ../rider/art/wheel.png; sourceTree = "<group>"; };
 		A929D4CE64FF890AB375870A /* FieldnotesApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = FieldnotesApp.swift; path = Fieldnotes/FieldnotesApp.swift; sourceTree = "<group>"; };
 		AD96D7FB063898AAACB95E19 /* Fieldnotes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Fieldnotes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		ADA94EEF967B7E60410F4D2E /* street.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = street.png; path = ../rider/art/street.png; sourceTree = "<group>"; };
+		F3562FBA1C5D27268718EA18 /* sky.png */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = image.png; name = sky.png; path = ../rider/art/sky.png; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -43,6 +57,13 @@
 				9F4EEB1F990C46CD1754A779 /* Products */,
 				17E5AA0228D653BD6C7B98C9 /* Frameworks */,
 				A929D4CE64FF890AB375870A /* FieldnotesApp.swift */,
+				05377B44E3D5192B948902A7 /* rider.png */,
+				6F27E9639E48DF07B985A240 /* scarf.png */,
+				3E051FDCF919A0BCEFA837FC /* shadow.png */,
+				F3562FBA1C5D27268718EA18 /* sky.png */,
+				ADA94EEF967B7E60410F4D2E /* street.png */,
+				50BEC01387EE1410304DC6FC /* town.png */,
+				7DA130D78CE62E3B5487C67D /* wheel.png */,
 			);
 			sourceTree = "<group>";
 		};
@@ -114,6 +135,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F0CC91C19B8E9BA50D066845 /* rider.png in Resources */,
+				D4615D8D8767FEBDC0122572 /* scarf.png in Resources */,
+				2FD8C726D4025728AF6D2DD9 /* shadow.png in Resources */,
+				E09274CBA9BF077D363E2E4C /* sky.png in Resources */,
+				94EB70B83E0480DB394EEBCD /* street.png in Resources */,
+				C479B52742BB810603EEA349 /* town.png in Resources */,
+				953073EEB609C18352F5658A /* wheel.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -31,7 +31,7 @@ import kotlinx.coroutines.*
 private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
     5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
     9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters",
-    16 to "Reorder the queue")
+    16 to "Reorder the queue", 19 to "Saffron delivery")
 private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
 private val mint = Color(0xFF80EDD1)
 private val navy = Color(0xFF0A1020)
@@ -44,6 +44,7 @@ fun Studies(initial: Int, capture: Boolean) {
         when(id) {
             1,4 -> PlayerStudy()
             6 -> Library()
+            19 -> SaffronRide()
             else -> Column(Modifier.safeDrawingPadding().padding(22.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("FIELDNOTES    /    %02d".format(id), color=mint, style=MaterialTheme.typography.labelLarge)

@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -96,6 +96,7 @@ struct Lab: View {
                     else if id == 13 { FitStudy() }
                     else if id == 15 { LibrarySearchStudy() }
                     else if id == 17 { BottomBarStudy() }
+                    else if id == 18 { SaffronRide().toolbar(recording ? .hidden : .visible, for: .navigationBar) }
 
                     else { Experiment(id: id) }
                 }
@@ -552,5 +553,74 @@ struct BottomBarStudy: View {
         }
         .padding(12).foregroundStyle(.black)
         .background(Color.mint)
+    }
+}
+
+struct SaffronRide: View {
+    @State private var start = Date()
+    @State private var banked = 0.0
+    @State private var paused = false
+    private let ink = Color(red: 0.14, green: 0.12, blue: 0.19)
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0/60, paused: paused)) { frame in
+            let t = banked + (paused ? 0 : max(0, frame.date.timeIntervalSince(start)))
+            let progress = (t / 14).truncatingRemainder(dividingBy: 1)
+            GeometryReader { geo in
+                let scale = geo.size.width / 390
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 0) {
+                        scene(t).scaleEffect(scale, anchor: .topLeading)
+                            .frame(width: geo.size.width, height: 420 * scale, alignment: .topLeading)
+                        VStack(alignment: .leading, spacing: 18) {
+                            HStack {
+                                Text("ORDER  #0812").tracking(2)
+                                Spacer()
+                                Text(paused ? "PAUSED" : "●  ON THE WAY").foregroundStyle(Color(red: 0.05,green: 0.42,blue: 0.33))
+                            }.font(.caption.bold())
+                            Text("Dinner’s rolling.").font(.system(size: 35, weight: .heavy, design: .rounded))
+                            Text("Margherita  ×  1     /     Basil soda  ×  2").foregroundStyle(ink.opacity(0.7))
+                            ProgressView(value: progress).tint(.orange).scaleEffect(x: 1, y: 2)
+                            HStack { Text("Forno"); Spacer(); Text("Olive Street") }.font(.subheadline.bold())
+                            Button {
+                                if paused { start = Date() } else { banked = t }
+                                paused.toggle()
+                            } label: {
+                                Text(paused ? "Resume ride   ▶" : "Pause ride   Ⅱ").bold()
+                                    .frame(maxWidth: .infinity, minHeight: 56)
+                                    .background(ink, in: Capsule()).foregroundStyle(.white)
+                            }
+                        }.padding(25)
+                    }
+                }
+            }
+            .foregroundStyle(ink).background(Color(red: 1,green: 0.975,blue: 0.92)).ignoresSafeArea()
+        }
+    }
+
+    private func scene(_ t: Double) -> some View {
+        let d = t * 155
+        let bounce = 1.65 * sin(d / 12)
+        return ZStack(alignment: .topLeading) {
+            Image("sky").resizable().frame(width: 390,height: 420)
+            ForEach(0..<2) { i in
+                Image("town").resizable().frame(width: 780,height: 420)
+                    .offset(x: Double(i)*780 - (d * 0.24).truncatingRemainder(dividingBy: 780))
+            }
+            ForEach(0..<2) { i in
+                Image("street").resizable().frame(width: 780,height: 420)
+                    .offset(x: Double(i)*780 - d.truncatingRemainder(dividingBy: 780))
+            }
+            Image("shadow").resizable().frame(width: 270,height: 20).offset(x: 58,y: 368)
+            ForEach([93,236],id: \.self) { x in
+                Image("wheel").resizable().frame(width: 60,height: 60)
+                    .rotationEffect(.radians(d/30)).offset(x: CGFloat(x),y: 317)
+            }
+            Image("scarf").resizable().frame(width: 76,height: 28)
+                .rotationEffect(.degrees(7*sin(t*10)),anchor: .trailing).offset(x: 88,y: 184+bounce)
+            Image("rider").resizable().frame(width: 390,height: 420).offset(y: bounce)
+            Text("Saffron.").font(.system(size: 30,weight: .black,design: .rounded)).offset(x: 24,y: 61)
+            Text("SWIFTUI   /   01").font(.caption.monospaced().bold()).offset(x: 258,y: 76)
+        }.frame(width: 390,height: 420,alignment: .topLeading).clipped().accessibilityHidden(true)
     }
 }
