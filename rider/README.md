@@ -29,3 +29,7 @@ flutter run -t lib/main.dart
 The logical frame is 390 × 420. Road speed is 155 units per second. A second 780-unit tile follows the first. The skyline scrolls at 0.24 of road speed. Each 30-unit radius wheel turns by distance / radius in radians. On the Android side this angle is converted to degrees. A small sine wave moves the body while the tires remain grounded. The scarf pivots at the right edge. The buttons pause the demo clock, not a real delivery.
 
 [Watch all four simulator recordings together](comparison.mp4)
+
+## Measure the recorded motion and trim sprite padding
+
+Run `python3 rider/audit.py` from the repository root with Pillow and FFmpeg installed. Add `--export /tmp/saffron-sprites` for a new directory of trimmed PNGs and logical [x, y, width, height] frames. The exporter checks exact reconstruction and leaves app resources alone. [Read the experiment and its limitations](../articles/22-swiftui-vs-compose-vs-react-native-vs-flutter.md).

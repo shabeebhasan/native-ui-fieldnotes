@@ -282,5 +282,32 @@
     "date": "2026-12-30",
     "source": "21-flutter-ticker-delivery-rider.md",
     "ready": true
+  },
+  {
+    "platform": "comparison",
+    "studies": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "issue": 22,
+    "number": 22,
+    "title": "SwiftUI vs Compose vs React Native vs Flutter for animation",
+    "slug": "swiftui-vs-compose-vs-react-native-vs-flutter",
+    "description": "Compare the same delivery animation in four mobile frameworks, inspect frame changes and reproduce a 35.95% reduction in raw sprite storage.",
+    "question": "Which parts of a delivery screen need to update on every frame?",
+    "demo": "Compare four recordings, audit state reads and trim transparent sprite margins.",
+    "test": "Reconstruct each original image byte for byte and compare 149 adjacent frame pairs per clip.",
+    "sources": [
+      "https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance",
+      "https://developer.android.com/develop/ui/compose/performance/phases",
+      "https://reactnative.dev/docs/animations",
+      "https://docs.flutter.dev/perf/best-practices"
+    ],
+    "caption": "Four simulator and emulator recordings of Saffron, shown side by side at 20 fps. The clips were recorded separately.",
+    "date": "2026-12-30",
+    "source": "22-swiftui-vs-compose-vs-react-native-vs-flutter.md",
+    "ready": true
   }
 ]

@@ -211,3 +211,13 @@ Position the rider inside a FittedBox and pivot the scarf at the collar.
 **Acceptance check** — Compare how far the two ends of the scarf move.
 
 [Reference 1](https://api.flutter.dev/flutter/scheduler/Ticker-class.html)
+
+## 22 · SwiftUI vs Compose vs React Native vs Flutter for animation
+
+Which parts of a delivery screen need to update on every frame?
+
+Compare four recordings, audit state reads and trim transparent sprite margins.
+
+**Acceptance check** — Reconstruct each original image byte for byte and compare 149 adjacent frame pairs per clip.
+
+[Reference 1](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance) · [Reference 2](https://developer.android.com/develop/ui/compose/performance/phases) · [Reference 3](https://reactnative.dev/docs/animations) · [Reference 4](https://docs.flutter.dev/perf/best-practices)

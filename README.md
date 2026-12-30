@@ -46,6 +46,7 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 19 · Android | [Build a looping delivery street with Jetpack Compose](https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/) | [Markdown](articles/19-compose-delivery-rider-parallax.md) | [Watch](media/19.mp4) · [Still](media/19.webp) |
 | 20 · React Native | [Pause a React Native delivery animation without a jump](https://shabeeb.baydot.net/blog/react-native-rider-animation/) | [Markdown](articles/20-react-native-rider-animation.md) | [Watch](media/20.mp4) · [Still](media/20.webp) |
 | 21 · Flutter | [Drive a Flutter delivery rider with one Ticker](https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/) | [Markdown](articles/21-flutter-ticker-delivery-rider.md) | [Watch](media/21.mp4) · [Still](media/21.webp) |
+| 22 · Comparison | [SwiftUI vs Compose vs React Native vs Flutter for animation](https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/) | [Markdown](articles/22-swiftui-vs-compose-vs-react-native-vs-flutter.md) | [Watch](media/22.mp4) · [Still](media/22.webp) |
 
 ## Reproduce a recording
 
