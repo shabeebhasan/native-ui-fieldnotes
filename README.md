@@ -42,6 +42,10 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 15 · iOS | [Empty library or no matches in SwiftUI?](https://shabeeb.baydot.net/blog/swiftui-empty-library-search-results/) | [Markdown](articles/15-swiftui-empty-library-search-results.md) | [Watch](media/15.mp4) · [Still](media/15.webp) |
 | 16 · Android | [Keep expanded rows with their albums in a Compose LazyColumn](https://shabeeb.baydot.net/blog/compose-lazycolumn-stable-keys/) | [Markdown](articles/16-compose-lazycolumn-stable-keys.md) | [Watch](media/16.mp4) · [Still](media/16.webp) |
 | 17 · iOS | [Keep the last SwiftUI row visible with safeAreaInset](https://shabeeb.baydot.net/blog/swiftui-safeareainset-bottom-bar/) | [Markdown](articles/17-swiftui-safeareainset-bottom-bar.md) | [Watch](media/17.mp4) · [Still](media/17.webp) |
+| 18 · iOS | [Animate a delivery scooter in SwiftUI with TimelineView](https://shabeeb.baydot.net/blog/swiftui-delivery-rider-animation/) | [Markdown](articles/18-swiftui-delivery-rider-animation.md) | [Watch](media/18.mp4) · [Still](media/18.webp) |
+| 19 · Android | [Build a looping delivery street with Jetpack Compose](https://shabeeb.baydot.net/blog/compose-delivery-rider-parallax/) | [Markdown](articles/19-compose-delivery-rider-parallax.md) | [Watch](media/19.mp4) · [Still](media/19.webp) |
+| 20 · React Native | [Pause a React Native delivery animation without a jump](https://shabeeb.baydot.net/blog/react-native-rider-animation/) | [Markdown](articles/20-react-native-rider-animation.md) | [Watch](media/20.mp4) · [Still](media/20.webp) |
+| 21 · Flutter | [Drive a Flutter delivery rider with one Ticker](https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/) | [Markdown](articles/21-flutter-ticker-delivery-rider.md) | [Watch](media/21.mp4) · [Still](media/21.webp) |
 
 ## Reproduce a recording
 

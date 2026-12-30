@@ -598,27 +598,42 @@ struct SaffronRide: View {
         }
     }
 
+    private static let sprites = ["sky", "town", "street", "rider", "wheel", "scarf", "shadow"]
+        .reduce(into: [String: UIImage]()) { cache, name in
+            if let url = Bundle.main.url(forResource: name, withExtension: "png") {
+                cache[name] = UIImage(contentsOfFile: url.path)
+            }
+        }
+
+    private func sprite(_ name: String) -> Image {
+        guard let image = Self.sprites[name] else {
+            assertionFailure("Missing Saffron resource: \(name)")
+            return Image(systemName: "photo")
+        }
+        return Image(uiImage: image).renderingMode(.original)
+    }
+
     private func scene(_ t: Double) -> some View {
         let d = t * 155
         let bounce = 1.65 * sin(d / 12)
         return ZStack(alignment: .topLeading) {
-            Image("sky").resizable().frame(width: 390,height: 420)
+            sprite("sky").resizable().frame(width: 390,height: 420)
             ForEach(0..<2) { i in
-                Image("town").resizable().frame(width: 780,height: 420)
+                sprite("town").resizable().frame(width: 780,height: 420)
                     .offset(x: Double(i)*780 - (d * 0.24).truncatingRemainder(dividingBy: 780))
             }
             ForEach(0..<2) { i in
-                Image("street").resizable().frame(width: 780,height: 420)
+                sprite("street").resizable().frame(width: 780,height: 420)
                     .offset(x: Double(i)*780 - d.truncatingRemainder(dividingBy: 780))
             }
-            Image("shadow").resizable().frame(width: 270,height: 20).offset(x: 58,y: 368)
+            sprite("shadow").resizable().frame(width: 270,height: 20).offset(x: 58,y: 368)
             ForEach([93,236],id: \.self) { x in
-                Image("wheel").resizable().frame(width: 60,height: 60)
+                sprite("wheel").resizable().frame(width: 60,height: 60)
                     .rotationEffect(.radians(d/30)).offset(x: CGFloat(x),y: 317)
             }
-            Image("scarf").resizable().frame(width: 76,height: 28)
+            sprite("scarf").resizable().frame(width: 76,height: 28)
                 .rotationEffect(.degrees(7*sin(t*10)),anchor: .trailing).offset(x: 88,y: 184+bounce)
-            Image("rider").resizable().frame(width: 390,height: 420).offset(y: bounce)
+            sprite("rider").resizable().frame(width: 390,height: 420).offset(y: bounce)
             Text("Saffron.").font(.system(size: 30,weight: .black,design: .rounded)).offset(x: 24,y: 61)
             Text("SWIFTUI   /   01").font(.caption.monospaced().bold()).offset(x: 258,y: 76)
         }.frame(width: 390,height: 420,alignment: .topLeading).clipped().accessibilityHidden(true)

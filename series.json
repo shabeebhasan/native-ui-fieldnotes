@@ -210,5 +210,77 @@
     "date": "2026-12-29",
     "source": "17-swiftui-safeareainset-bottom-bar.md",
     "ready": true
+  },
+  {
+    "platform": "ios",
+    "issue": 18,
+    "number": 18,
+    "title": "Animate a delivery scooter in SwiftUI with TimelineView",
+    "slug": "swiftui-delivery-rider-animation",
+    "description": "Build a SwiftUI delivery scooter with TimelineView. Sync wheel rotation to street speed and add suspension without lifting the tires off the road.",
+    "question": "How do the tires keep pace with a moving street?",
+    "demo": "Turn the wheels by the distance covered and bounce only the chassis.",
+    "test": "Watch the axles as the helmet rises and falls.",
+    "sources": [
+      "https://developer.apple.com/documentation/SwiftUI/TimelineView"
+    ],
+    "caption": "The wheels turn under the rider while the helmet and scarf move above them in the SwiftUI simulator capture.",
+    "date": "2026-12-30",
+    "source": "18-swiftui-delivery-rider-animation.md",
+    "ready": true
+  },
+  {
+    "platform": "android",
+    "issue": 19,
+    "number": 19,
+    "title": "Build a looping delivery street with Jetpack Compose",
+    "slug": "compose-delivery-rider-parallax",
+    "description": "Use Jetpack Compose graphics layers to loop two shopfronts, scroll a distant skyline and rotate a courier’s wheels from a shared frame clock.",
+    "question": "How can a street scroll forever without a gap?",
+    "demo": "Place two repeating strips inside the viewport.",
+    "test": "Check the right edge as one strip wraps and the other continues.",
+    "sources": [
+      "https://developer.android.com/develop/ui/compose/graphics/draw/modifiers"
+    ],
+    "caption": "The Android emulator shows two storefront strips passing the courier, with a slower skyline behind them.",
+    "date": "2026-12-30",
+    "source": "19-compose-delivery-rider-parallax.md",
+    "ready": true
+  },
+  {
+    "platform": "react-native",
+    "issue": 20,
+    "number": 20,
+    "title": "Pause a React Native delivery animation without a jump",
+    "slug": "react-native-rider-animation",
+    "description": "Pause and resume a React Native scooter animation with requestAnimationFrame. Keep the tires, storefronts and delivery progress on one clock.",
+    "question": "How can multiple pieces of a delivery scene pause together?",
+    "demo": "Save the last elapsed time before resuming frame callbacks.",
+    "test": "Compare road movement, both wheels and route progress.",
+    "sources": [
+      "https://reactnative.dev/docs/animations"
+    ],
+    "caption": "The React Native app runs in Expo Go on an iPhone simulator. Watch the route bar and spinning wheels.",
+    "date": "2026-12-30",
+    "source": "20-react-native-rider-animation.md",
+    "ready": true
+  },
+  {
+    "platform": "flutter",
+    "issue": 21,
+    "number": 21,
+    "title": "Drive a Flutter delivery rider with one Ticker",
+    "slug": "flutter-ticker-delivery-rider",
+    "description": "Use a Flutter Ticker and Transform.rotate to animate a delivery rider, anchor a fluttering scarf at the neck and scale a street to different phone widths.",
+    "question": "Where should a scarf pivot as a scooter moves?",
+    "demo": "Position the rider inside a FittedBox and pivot the scarf at the collar.",
+    "test": "Compare how far the two ends of the scarf move.",
+    "sources": [
+      "https://api.flutter.dev/flutter/scheduler/Ticker-class.html"
+    ],
+    "caption": "The Flutter app runs on an iPhone simulator. The scarf swings around the rider’s collar.",
+    "date": "2026-12-30",
+    "source": "21-flutter-ticker-delivery-rider.md",
+    "ready": true
   }
 ]

@@ -27,3 +27,5 @@ flutter run -t lib/main.dart
 [draw.cjs](art/draw.cjs) draws the seven PNG layers with vector primitives. The exported images are included. To edit the artwork, install @resvg/resvg-js and run `node art/draw.cjs` from this directory. iOS reads art directly. Copy new PNGs into react-native/art, flutter/art and ../android/app/src/main/res/drawable-nodpi before rebuilding. Run `node check.cjs` to check image parity and the motion arithmetic.
 
 The logical frame is 390 × 420. Road speed is 155 units per second. A second 780-unit tile follows the first. The skyline scrolls at 0.24 of road speed. Each 30-unit radius wheel turns by distance / radius in radians. On the Android side this angle is converted to degrees. A small sine wave moves the body while the tires remain grounded. The scarf pivots at the right edge. The buttons pause the demo clock, not a real delivery.
+
+[Watch all four simulator recordings together](comparison.mp4)

@@ -171,3 +171,43 @@ Switch between an overlay and two inset heights while viewing the end of a twelv
 **Acceptance check** — Check that track 12 and its END marker appear above both inset heights.
 
 [Reference 1](https://developer.apple.com/documentation/swiftui/view/safeareainset%28edge%3Aalignment%3Aspacing%3Acontent%3A%29-4s51l)
+
+## 18 · Animate a delivery scooter in SwiftUI with TimelineView
+
+How do the tires keep pace with a moving street?
+
+Turn the wheels by the distance covered and bounce only the chassis.
+
+**Acceptance check** — Watch the axles as the helmet rises and falls.
+
+[Reference 1](https://developer.apple.com/documentation/SwiftUI/TimelineView)
+
+## 19 · Build a looping delivery street with Jetpack Compose
+
+How can a street scroll forever without a gap?
+
+Place two repeating strips inside the viewport.
+
+**Acceptance check** — Check the right edge as one strip wraps and the other continues.
+
+[Reference 1](https://developer.android.com/develop/ui/compose/graphics/draw/modifiers)
+
+## 20 · Pause a React Native delivery animation without a jump
+
+How can multiple pieces of a delivery scene pause together?
+
+Save the last elapsed time before resuming frame callbacks.
+
+**Acceptance check** — Compare road movement, both wheels and route progress.
+
+[Reference 1](https://reactnative.dev/docs/animations)
+
+## 21 · Drive a Flutter delivery rider with one Ticker
+
+Where should a scarf pivot as a scooter moves?
+
+Position the rider inside a FittedBox and pivot the scarf at the collar.
+
+**Acceptance check** — Compare how far the two ends of the scarf move.
+
+[Reference 1](https://api.flutter.dev/flutter/scheduler/Ticker-class.html)
