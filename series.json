@@ -309,5 +309,24 @@
     "date": "2026-12-30",
     "source": "22-swiftui-vs-compose-vs-react-native-vs-flutter.md",
     "ready": true
+  },
+  {
+    "number": 23,
+    "issue": 23,
+    "platform": "ios",
+    "slug": "swiftui-stable-price-numeric-text",
+    "title": "Keep a SwiftUI price steady when it gains a digit",
+    "description": "Fix a shifting SwiftUI checkout total at the $99 to $110 boundary using monospaced digits, a trailing overlay and an optional numeric text transition.",
+    "question": "How can a price gain a digit without moving its units column?",
+    "demo": "Change a cinema order from nine to ten tickets and compare centered and trailing totals against an orange rule.",
+    "test": "Confirm the price stays next to the line in Reserved mode and quantities stay between 1 and 12.",
+    "caption": "The iPhone simulator shows $99 and $110 in both layouts. The gap beside the orange line changes in Centered mode.",
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/view/monospaceddigit%28%29",
+      "https://developer.apple.com/documentation/swiftui/contenttransition/numerictext%28value%3A%29"
+    ],
+    "date": "2026-12-31",
+    "source": "23-swiftui-stable-price-numeric-text.md",
+    "ready": true
   }
 ]

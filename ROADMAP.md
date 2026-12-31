@@ -221,3 +221,13 @@ Compare four recordings, audit state reads and trim transparent sprite margins.
 **Acceptance check** — Reconstruct each original image byte for byte and compare 149 adjacent frame pairs per clip.
 
 [Reference 1](https://developer.apple.com/documentation/xcode/understanding-and-improving-swiftui-performance) · [Reference 2](https://developer.android.com/develop/ui/compose/performance/phases) · [Reference 3](https://reactnative.dev/docs/animations) · [Reference 4](https://docs.flutter.dev/perf/best-practices)
+
+## 23 · Keep a SwiftUI price steady when it gains a digit
+
+How can a price gain a digit without moving its units column?
+
+Change a cinema order from nine to ten tickets and compare centered and trailing totals against an orange rule.
+
+**Acceptance check** — Confirm the price stays next to the line in Reserved mode and quantities stay between 1 and 12.
+
+[Reference 1](https://developer.apple.com/documentation/swiftui/view/monospaceddigit%28%29) · [Reference 2](https://developer.apple.com/documentation/swiftui/contenttransition/numerictext%28value%3A%29)

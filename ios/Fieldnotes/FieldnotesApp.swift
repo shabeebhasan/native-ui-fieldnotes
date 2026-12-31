@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery", 23:"A steady ticket total"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -96,6 +96,7 @@ struct Lab: View {
                     else if id == 13 { FitStudy() }
                     else if id == 15 { LibrarySearchStudy() }
                     else if id == 17 { BottomBarStudy() }
+                    else if id == 23 { TicketStudy() }
                     else if id == 18 { SaffronRide().toolbar(recording ? .hidden : .visible, for: .navigationBar) }
 
                     else { Experiment(id: id) }
@@ -637,5 +638,98 @@ struct SaffronRide: View {
             Text("Saffron.").font(.system(size: 30,weight: .black,design: .rounded)).offset(x: 24,y: 61)
             Text("SWIFTUI   /   01").font(.caption.monospaced().bold()).offset(x: 258,y: 76)
         }.frame(width: 390,height: 420,alignment: .topLeading).clipped().accessibilityHidden(true)
+    }
+}
+
+private struct TicketOrder {
+    private(set) var count = 9
+    var total: Int { count * 11 }
+    mutating func setQuantity(_ value: Int) {
+        count = min(12, max(1, value))
+    }
+}
+
+private struct TicketStudy: View {
+    @State private var order = TicketOrder()
+    @State private var reserved = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 22) {
+                Text("FIELDNOTES    /    23").font(.caption.monospaced().bold()).foregroundStyle(.mint)
+                Text("A steady total").font(.largeTitle.bold())
+                Picker("Price alignment", selection: $reserved) {
+                    Text("Centered").tag(false)
+                    Text("Reserved").tag(true)
+                }.pickerStyle(.segmented)
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack {
+                        Image(systemName: "moon.stars.fill").foregroundStyle(.yellow)
+                        Text("Midnight cinema").font(.title2.bold())
+                        Spacer()
+                    }
+                    Text("ROOFTOP    /    SCREEN  02").font(.caption.monospaced().bold())
+                    Rectangle().fill(.clear).frame(height: 1)
+                        .overlay { LineDivider().stroke(style: StrokeStyle(lineWidth: 1, dash: [4, 5])) }
+                        .foregroundStyle(.white.opacity(0.6))
+                    Text("TOTAL   ·   USD").font(.caption.bold()).foregroundStyle(.mint)
+                    HStack(spacing: 6) {
+                        Spacer(minLength: 0)
+                        price
+                        Rectangle().fill(.orange).frame(width: 3)
+                        Spacer(minLength: 0)
+                    }
+                    Text("\(order.count) × $11 admission").font(.headline.monospacedDigit())
+                }
+                .padding(24)
+                .background(LinearGradient(colors: [Color.indigo.opacity(0.8), Color(red: 0.09, green: 0.13, blue: 0.24)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                            in: RoundedRectangle(cornerRadius: 24))
+                Stepper("Tickets  \(order.count)", value: Binding(get: { order.count },
+                        set: { order.setQuantity($0) }), in: 1...12).font(.headline)
+                Text(reserved ? "The last digit stays beside the orange line." :
+                     "Go from 9 to 10 tickets. Watch the gap on the right.")
+                    .foregroundStyle(.secondary)
+                Button("Reset to 9 tickets") { order.setQuantity(9) }.buttonStyle(.bordered)
+            }.padding(24).frame(maxWidth: 540)
+        }
+        .background(Color(red: 0.045, green: 0.06, blue: 0.1).ignoresSafeArea())
+        .task {
+            guard recording else { return }
+            for _ in 0..<14 {
+                for (quantity, fixed) in [(9, false), (10, false), (9, true), (10, true)] {
+                    reserved = fixed
+                    order.setQuantity(quantity)
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                }
+            }
+        }
+    }
+
+    private var price: some View {
+        Text("$132").hidden().accessibilityHidden(true)
+            .overlay(alignment: reserved ? .trailing : .center) {
+                let total = order.total
+                if #available(iOS 17, *), reserved, !reduceMotion {
+                    Text("$\(total)")
+                        .contentTransition(.numericText(value: Double(total)))
+                        .animation(.easeInOut(duration: 0.35), value: total)
+                } else {
+                    Text("$\(total)")
+                }
+            }
+            .font(.system(size: 68, weight: .bold, design: .rounded))
+            .monospacedDigit()
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+    }
+}
+
+private struct LineDivider: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.move(to: .zero)
+            path.addLine(to: CGPoint(x: rect.width, y: 0))
+        }
     }
 }
