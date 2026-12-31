@@ -328,5 +328,24 @@
     "date": "2026-12-31",
     "source": "23-swiftui-stable-price-numeric-text.md",
     "ready": true
+  },
+  {
+    "number": 24,
+    "issue": 24,
+    "platform": "android",
+    "slug": "compose-select-all-tristate-checkbox",
+    "title": "Fix Select all in Jetpack Compose when some rows are disabled",
+    "description": "Build a Compose TriStateCheckbox that skips sold-out seats. Keep partial selection, the count and bulk taps in sync even when every row is disabled.",
+    "question": "Why does Select all still show a dash after every available seat is checked?",
+    "demo": "Select individual seats and toggle the whole row while C3 stays sold out.",
+    "test": "Check Off, Indeterminate and On against the three available IDs and verify that an empty inventory yields Off.",
+    "caption": "The Android emulator shows partial, full and empty selections. Seat C3 stays sold out as the other three seats change.",
+    "sources": [
+      "https://developer.android.com/develop/ui/compose/components/checkbox",
+      "https://developer.android.com/develop/ui/compose/accessibility/api-defaults"
+    ],
+    "date": "2026-12-31",
+    "source": "24-compose-select-all-tristate-checkbox.md",
+    "ready": true
   }
 ]

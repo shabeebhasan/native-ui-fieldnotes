@@ -231,3 +231,13 @@ Change a cinema order from nine to ten tickets and compare centered and trailing
 **Acceptance check** — Confirm the price stays next to the line in Reserved mode and quantities stay between 1 and 12.
 
 [Reference 1](https://developer.apple.com/documentation/swiftui/view/monospaceddigit%28%29) · [Reference 2](https://developer.apple.com/documentation/swiftui/contenttransition/numerictext%28value%3A%29)
+
+## 24 · Fix Select all in Jetpack Compose when some rows are disabled
+
+Why does Select all still show a dash after every available seat is checked?
+
+Select individual seats and toggle the whole row while C3 stays sold out.
+
+**Acceptance check** — Check Off, Indeterminate and On against the three available IDs and verify that an empty inventory yields Off.
+
+[Reference 1](https://developer.android.com/develop/ui/compose/components/checkbox) · [Reference 2](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)

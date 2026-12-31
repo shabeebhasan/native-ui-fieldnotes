@@ -11,6 +11,9 @@ import androidx.activity.result.contract.ActivityResultContracts.PickVisualMedia
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.selection.triStateToggleable
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -31,7 +34,7 @@ import kotlinx.coroutines.*
 private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
     5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
     9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters",
-    16 to "Reorder the queue", 19 to "Saffron delivery")
+    16 to "Reorder the queue", 19 to "Saffron delivery", 24 to "Select available seats")
 private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
 private val mint = Color(0xFF80EDD1)
 private val navy = Color(0xFF0A1020)
@@ -59,6 +62,7 @@ fun Studies(initial: Int, capture: Boolean) {
                     11 -> Journey(capture)
                     14 -> FilterStudy(capture)
                     16 -> QueueStudy(capture)
+                    24 -> SeatStudy(capture)
                     else -> LazyColumn { items(titles.keys.toList()) { key ->
                         TextButton({ id = key },Modifier.fillMaxWidth()) { Text("%02d    ".format(key)+titles.getValue(key)) }
                     } }
@@ -311,5 +315,96 @@ private fun QueueStudy(capture: Boolean) {
                     Modifier.padding(top = 12.dp), color = mint)
             }
         }
+    }
+}
+
+private class SeatSelection(val available: Set<String>, requested: Set<String>) {
+    val selected = requested intersect available
+    val state = when {
+        selected.isEmpty() -> ToggleableState.Off
+        selected == available -> ToggleableState.On
+        else -> ToggleableState.Indeterminate
+    }
+
+    fun toggleAll(): Set<String> =
+        if (state == ToggleableState.On) emptySet() else available
+
+    fun toggle(id: String): Set<String> = when (id) {
+        !in available -> selected
+        in selected -> selected - id
+        else -> selected + id
+    }
+}
+
+@Composable
+private fun SeatStudy(capture: Boolean) {
+    val seats = listOf("C1", "C2", "C3", "C4")
+    val available = seats.toSet() - "C3"
+    var picked by remember { mutableStateOf(emptySet<String>()) }
+    val selection = SeatSelection(available, picked)
+    val colors = CheckboxDefaults.colors(checkedColor = mint, uncheckedColor = Color(0xFFCBD5EE),
+        checkmarkColor = navy, disabledUncheckedColor = Color(0xFF939DB8))
+
+    LaunchedEffect(capture) {
+        if (!capture) return@LaunchedEffect
+        repeat(14) {
+            for (action in listOf("C1", "all", "C2", "all", "all")) {
+                val current = SeatSelection(available, picked)
+                picked = if (action == "all") current.toggleAll() else current.toggle(action)
+                delay(2000)
+            }
+        }
+    }
+    Column(Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Column(Modifier.fillMaxWidth().background(Color(0xFF242A51), RoundedCornerShape(22.dp))
+            .padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("MIDNIGHT CINEMA    /    ROW C", style = MaterialTheme.typography.labelLarge, color = mint)
+            Text("${selection.selected.size} of ${available.size} selected", style = MaterialTheme.typography.headlineMedium)
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics { },
+                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                for (id in seats) {
+                    val fill = when (id) {
+                        !in available -> Color(0xFFFFB99D)
+                        in selection.selected -> mint
+                        else -> Color(0xFF414A72)
+                    }
+                    Box(Modifier.weight(1f).height(52.dp)
+                        .background(fill, RoundedCornerShape(16.dp, 16.dp, 6.dp, 6.dp)),
+                        contentAlignment = Alignment.Center) {
+                        Text(id, color = if (fill == mint || id !in available) navy else Color.White)
+                    }
+                }
+            }
+        }
+        Row(Modifier.fillMaxWidth().background(Color(0xFF18243A), RoundedCornerShape(16.dp))
+            .triStateToggleable(state = selection.state, enabled = available.isNotEmpty(),
+                role = Role.Checkbox, onClick = { picked = selection.toggleAll() })
+            .heightIn(min = 62.dp).padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            TriStateCheckbox(state = selection.state, onClick = null,
+                enabled = available.isNotEmpty(), colors = colors)
+            Spacer(Modifier.width(14.dp))
+            Text("Select all available", style = MaterialTheme.typography.titleMedium)
+        }
+        for (id in seats) {
+            val enabled = id in available
+            val checked = id in selection.selected
+            Row(Modifier.fillMaxWidth().toggleable(value = checked, enabled = enabled,
+                role = Role.Checkbox, onValueChange = { picked = selection.toggle(id) })
+                .heightIn(min = 48.dp).padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = checked, onCheckedChange = null, enabled = enabled, colors = colors)
+                Spacer(Modifier.width(14.dp))
+                Text("Seat $id", Modifier.weight(1f))
+                Text(when {
+                    !enabled -> "Sold out"
+                    checked -> "Selected"
+                    else -> "Available"
+                }, color = if (!enabled) Color(0xFFFFB99D) else if (checked) mint else Color(0xFFBCC6DF))
+            }
+        }
+        Text("C3 is sold out. Only the three available seats count toward Select all.",
+            color = Color(0xFFBCC6DF), style = MaterialTheme.typography.bodyMedium)
     }
 }

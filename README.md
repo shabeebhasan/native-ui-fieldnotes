@@ -48,6 +48,7 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 21 · Flutter | [Drive a Flutter delivery rider with one Ticker](https://shabeeb.baydot.net/blog/flutter-ticker-delivery-rider/) | [Markdown](articles/21-flutter-ticker-delivery-rider.md) | [Watch](media/21.mp4) · [Still](media/21.webp) |
 | 22 · Comparison | [SwiftUI vs Compose vs React Native vs Flutter for animation](https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/) | [Markdown](articles/22-swiftui-vs-compose-vs-react-native-vs-flutter.md) | [Watch](media/22.mp4) · [Still](media/22.webp) |
 | 23 · iOS | [Keep a SwiftUI price steady when it gains a digit](https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/) | [Markdown](articles/23-swiftui-stable-price-numeric-text.md) | [Watch](media/23.mp4) · [Still](media/23.webp) |
+| 24 · Android | [Fix Select all in Jetpack Compose when some rows are disabled](https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/) | [Markdown](articles/24-compose-select-all-tristate-checkbox.md) | [Watch](media/24.mp4) · [Still](media/24.webp) |
 
 ## Reproduce a recording
 
