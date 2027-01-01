@@ -49,6 +49,7 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 22 · Comparison | [SwiftUI vs Compose vs React Native vs Flutter for animation](https://shabeeb.baydot.net/blog/swiftui-vs-compose-vs-react-native-vs-flutter/) | [Markdown](articles/22-swiftui-vs-compose-vs-react-native-vs-flutter.md) | [Watch](media/22.mp4) · [Still](media/22.webp) |
 | 23 · iOS | [Keep a SwiftUI price steady when it gains a digit](https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/) | [Markdown](articles/23-swiftui-stable-price-numeric-text.md) | [Watch](media/23.mp4) · [Still](media/23.webp) |
 | 24 · Android | [Fix Select all in Jetpack Compose when some rows are disabled](https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/) | [Markdown](articles/24-compose-select-all-tristate-checkbox.md) | [Watch](media/24.mp4) · [Still](media/24.webp) |
+| 25 · iOS | [Fix the wrong year in SwiftUI dates with yyyy instead of YYYY](https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/) | [Markdown](articles/25-swiftui-dateformatter-wrong-year.md) | [Watch](media/25.mp4) · [Still](media/25.webp) |
 
 ## Reproduce a recording
 

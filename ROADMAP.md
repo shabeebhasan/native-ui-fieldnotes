@@ -241,3 +241,13 @@ Select individual seats and toggle the whole row while C3 stays sold out.
 **Acceptance check** — Check Off, Indeterminate and On against the three available IDs and verify that an empty inventory yields Off.
 
 [Reference 1](https://developer.android.com/develop/ui/compose/components/checkbox) · [Reference 2](https://developer.android.com/develop/ui/compose/accessibility/api-defaults)
+
+## 25 · Fix the wrong year in SwiftUI dates with yyyy instead of YYYY
+
+Why can a January receipt export with the previous year?
+
+Switch between calendar and week years on three dates while the ISO calendar and UTC stay fixed.
+
+**Acceptance check** — Verify January 1 and December 30 move in opposite directions with YYYY, then check that January 4 matches in both modes.
+
+[Reference 1](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/Articles/dfDateFormatting10_4.html) · [Reference 2](https://developer.apple.com/documentation/foundation/date/formatstyle/symbol/yearforweekofyear) · [Reference 3](https://developer.apple.com/documentation/foundation/DateFormatter)

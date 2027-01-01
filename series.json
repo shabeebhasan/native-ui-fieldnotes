@@ -347,5 +347,25 @@
     "date": "2026-12-31",
     "source": "24-compose-select-all-tristate-checkbox.md",
     "ready": true
+  },
+  {
+    "number": 25,
+    "issue": 25,
+    "platform": "ios",
+    "slug": "swiftui-dateformatter-wrong-year",
+    "title": "Fix the wrong year in SwiftUI dates with yyyy instead of YYYY",
+    "description": "Reproduce a SwiftUI receipt that prints 2026 on January 1, 2027. Compare calendar and week years with DateFormatter and test both sides of New Year.",
+    "question": "Why can a January receipt export with the previous year?",
+    "demo": "Switch between calendar and week years on three dates while the ISO calendar and UTC stay fixed.",
+    "test": "Verify January 1 and December 30 move in opposite directions with YYYY, then check that January 4 matches in both modes.",
+    "caption": "On the iPhone simulator, changing the output pattern corrects the year on January and December receipts.",
+    "sources": [
+      "https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/Articles/dfDateFormatting10_4.html",
+      "https://developer.apple.com/documentation/foundation/date/formatstyle/symbol/yearforweekofyear",
+      "https://developer.apple.com/documentation/foundation/DateFormatter"
+    ],
+    "date": "2027-01-01",
+    "source": "25-swiftui-dateformatter-wrong-year.md",
+    "ready": true
   }
 ]

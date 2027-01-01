@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery", 23:"A steady ticket total"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery", 23:"A steady ticket total", 25:"New Year receipts"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -96,6 +96,7 @@ struct Lab: View {
                     else if id == 13 { FitStudy() }
                     else if id == 15 { LibrarySearchStudy() }
                     else if id == 17 { BottomBarStudy() }
+                    else if id == 25 { ReceiptYearStudy() }
                     else if id == 23 { TicketStudy() }
                     else if id == 18 { SaffronRide().toolbar(recording ? .hidden : .visible, for: .navigationBar) }
 
@@ -730,6 +731,90 @@ private struct LineDivider: Shape {
         Path { path in
             path.move(to: .zero)
             path.addLine(to: CGPoint(x: rect.width, y: 0))
+        }
+    }
+}
+
+private enum ReceiptDay: Int, CaseIterable {
+    case january, monday, december
+
+    var iso: String {
+        switch self {
+        case .january: return "2027-01-01"
+        case .monday: return "2027-01-04"
+        case .december: return "2024-12-30"
+        }
+    }
+
+    func export(weekYear: Bool) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.calendar = Calendar(identifier: .iso8601)
+        formatter.timeZone = TimeZone(secondsFromGMT: 0)
+        formatter.dateFormat = "yyyy-MM-dd"
+        guard let date = formatter.date(from: iso) else { return "Invalid date" }
+        formatter.dateFormat = weekYear ? "YYYY-MM-dd" : "yyyy-MM-dd"
+        return formatter.string(from: date)
+    }
+}
+
+private struct ReceiptYearStudy: View {
+    @State private var day = ReceiptDay.january
+    @State private var weekYear = true
+    private let ink = Color(red: 0.06, green: 0.13, blue: 0.19)
+
+    var body: some View {
+        let output = day.export(weekYear: weekYear)
+        let matches = output == day.iso
+        let accent = matches ? Color.mint : Color.orange
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("FIELDNOTES    /    25").font(.caption.monospaced().bold()).foregroundStyle(.mint)
+                Text("The wrong year?").font(.largeTitle.bold())
+                Picker("Receipt date", selection: $day) {
+                    Text("Jan 1").tag(ReceiptDay.january)
+                    Text("Jan 4").tag(ReceiptDay.monday)
+                    Text("Dec 30").tag(ReceiptDay.december)
+                }.pickerStyle(.segmented)
+                VStack(alignment: .leading, spacing: 16) {
+                    Label("Pier Books   /   Receipt", systemImage: "book.closed.fill").font(.headline)
+                    Divider().overlay(ink.opacity(0.2))
+                    Text("Purchase date").font(.subheadline)
+                    Text(day.iso).font(.title.monospaced().bold())
+                    Text("Exported date").font(.subheadline)
+                    Text(output).font(.system(.largeTitle, design: .monospaced).bold())
+                        .lineLimit(1).minimumScaleFactor(0.65)
+                    Label(matches ? "Dates match" : "Wrong year",
+                          systemImage: matches ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
+                        .font(.headline).padding(10)
+                        .background(accent, in: RoundedRectangle(cornerRadius: 10))
+                }
+                .padding(22).frame(maxWidth: .infinity, alignment: .leading)
+                .foregroundStyle(ink).background(Color(red: 1, green: 0.97, blue: 0.88),
+                                                  in: RoundedRectangle(cornerRadius: 20))
+                Picker("Export pattern", selection: $weekYear) {
+                    Text("Week year").tag(true)
+                    Text("Calendar year").tag(false)
+                }.pickerStyle(.segmented)
+                Text(weekYear ? "YYYY-MM-dd" : "yyyy-MM-dd")
+                    .font(.title2.monospaced().bold()).foregroundStyle(accent)
+                    .accessibilityLabel(weekYear ? "Uppercase Y, week year" : "Lowercase y, calendar year")
+                Text("ISO calendar in UTC. Try both patterns on January 1, then compare January 4.")
+                    .font(.subheadline).foregroundStyle(.secondary)
+            }.padding(24).frame(maxWidth: 520)
+        }
+        .background(Color(red: 0.035, green: 0.08, blue: 0.13).ignoresSafeArea())
+        .task {
+            guard recording else { return }
+            for _ in 0..<14 {
+                for sample in [ReceiptDay.january, .december] {
+                    for flag in [true, false] {
+                        day = sample
+                        weekYear = flag
+                        do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                    }
+                }
+            }
         }
     }
 }
