@@ -367,5 +367,24 @@
     "date": "2027-01-01",
     "source": "25-swiftui-dateformatter-wrong-year.md",
     "ready": true
+  },
+  {
+    "number": 26,
+    "issue": 26,
+    "platform": "android",
+    "slug": "compose-progress-stuck-at-zero",
+    "title": "Fix a Jetpack Compose progress bar stuck at zero until the last file",
+    "description": "Compare integer and floating-point division in a Kotlin photo import. Fix a Compose progress bar that jumps to 100% and handle an empty queue safely.",
+    "question": "Why does a progress bar show 0% while the completed file count keeps rising?",
+    "demo": "Compare two conversion orders with five simulated files, undo a step or clear the queue.",
+    "test": "Verify three files show 0% and 60%, both bars reach 100% at five and an empty queue has no fraction.",
+    "caption": "The Android emulator shows the same import count driving two progress bars. At three of five files, only the lower bar reads 60%.",
+    "sources": [
+      "https://developer.android.com/develop/ui/compose/components/progress",
+      "https://developer.android.com/develop/ui/compose/quick-guides/content/create-progress-indicator"
+    ],
+    "date": "2027-01-01",
+    "source": "26-compose-progress-stuck-at-zero.md",
+    "ready": true
   }
 ]

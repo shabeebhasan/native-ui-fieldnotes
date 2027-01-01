@@ -34,7 +34,7 @@ import kotlinx.coroutines.*
 private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
     5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
     9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters",
-    16 to "Reorder the queue", 19 to "Saffron delivery", 24 to "Select available seats")
+    16 to "Reorder the queue", 19 to "Saffron delivery", 24 to "Select available seats", 26 to "Stuck at zero?")
 private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
 private val mint = Color(0xFF80EDD1)
 private val navy = Color(0xFF0A1020)
@@ -63,6 +63,7 @@ fun Studies(initial: Int, capture: Boolean) {
                     14 -> FilterStudy(capture)
                     16 -> QueueStudy(capture)
                     24 -> SeatStudy(capture)
+                    26 -> ImportStudy(capture)
                     else -> LazyColumn { items(titles.keys.toList()) { key ->
                         TextButton({ id = key },Modifier.fillMaxWidth()) { Text("%02d    ".format(key)+titles.getValue(key)) }
                     } }
@@ -406,5 +407,82 @@ private fun SeatStudy(capture: Boolean) {
         }
         Text("C3 is sold out. Only the three available seats count toward Select all.",
             color = Color(0xFFBCC6DF), style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+private class ImportProgress(done: Int, val total: Int) {
+    val count = done.coerceIn(0, total.coerceAtLeast(0))
+    val late = if (total > 0) (count / total).toFloat() else null
+    val fraction = if (total > 0) count.toFloat() / total else null
+}
+
+@Composable
+private fun ImportStudy(capture: Boolean) {
+    var done by rememberSaveable { mutableIntStateOf(3) }
+    var total by rememberSaveable { mutableIntStateOf(5) }
+    val batch = ImportProgress(done, total)
+    LaunchedEffect(capture) {
+        if (!capture) return@LaunchedEffect
+        repeat(14) {
+            for (step in listOf(1, 3, 4, 5)) {
+                done = step
+                delay(2000)
+            }
+        }
+    }
+    Column(Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Text("PHOTO IMPORT   /   SIMULATION", style = MaterialTheme.typography.labelLarge, color = mint)
+        if (batch.fraction == null || batch.late == null) {
+            Text("No files queued", style = MaterialTheme.typography.headlineSmall)
+            Text("Load five sample files to compare the two calculations.")
+        } else {
+            Text("${batch.count} of ${batch.total} files imported", style = MaterialTheme.typography.headlineSmall)
+            Row(Modifier.fillMaxWidth().clearAndSetSemantics { },
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                repeat(total) { index ->
+                    val loaded = index < batch.count
+                    Box(Modifier.weight(1f).height(46.dp)
+                        .background(if (loaded) mint else Color(0xFF283553), RoundedCornerShape(12.dp)),
+                        contentAlignment = Alignment.Center) {
+                        Text("0${index + 1}", color = if (loaded) navy else Color.White)
+                    }
+                }
+            }
+            ImportMeter("Convert after division", "(done / total).toFloat()", batch.late, Color(0xFFFFB586))
+            ImportMeter("Convert before division", "done.toFloat() / total", batch.fraction, mint)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                OutlinedButton({ done-- }, enabled = done > 0, modifier = Modifier.weight(1f)) {
+                    Text("Undo", color = if (done > 0) mint else Color.Gray)
+                }
+                Button({ done++ }, enabled = done < total, modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(containerColor = mint, contentColor = navy)) {
+                    Text("Next file")
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            TextButton({ total = 5; done = 0 }) {
+                Text(if (total == 0) "Load five files" else "Reset", color = mint)
+            }
+            if (total > 0) {
+                TextButton({ total = 0; done = 0 }) { Text("Empty queue", color = mint) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ImportMeter(label: String, code: String, value: Float, tint: Color) {
+    Column(Modifier.fillMaxWidth().background(Color(0xFF192540), RoundedCornerShape(18.dp))
+        .padding(16.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
+            Text("${Math.round(100 * value)}%", color = tint, style = MaterialTheme.typography.headlineSmall)
+        }
+        LinearProgressIndicator(progress = { value }, modifier = Modifier.fillMaxWidth().height(10.dp)
+            .semantics { contentDescription = label }, color = tint, trackColor = Color(0xFF41506C))
+        Text(code, color = Color(0xFFE5ECFF), fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+            style = MaterialTheme.typography.bodyMedium)
     }
 }

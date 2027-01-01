@@ -50,6 +50,7 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 23 · iOS | [Keep a SwiftUI price steady when it gains a digit](https://shabeeb.baydot.net/blog/swiftui-stable-price-numeric-text/) | [Markdown](articles/23-swiftui-stable-price-numeric-text.md) | [Watch](media/23.mp4) · [Still](media/23.webp) |
 | 24 · Android | [Fix Select all in Jetpack Compose when some rows are disabled](https://shabeeb.baydot.net/blog/compose-select-all-tristate-checkbox/) | [Markdown](articles/24-compose-select-all-tristate-checkbox.md) | [Watch](media/24.mp4) · [Still](media/24.webp) |
 | 25 · iOS | [Fix the wrong year in SwiftUI dates with yyyy instead of YYYY](https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/) | [Markdown](articles/25-swiftui-dateformatter-wrong-year.md) | [Watch](media/25.mp4) · [Still](media/25.webp) |
+| 26 · Android | [Fix a Jetpack Compose progress bar stuck at zero until the last file](https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/) | [Markdown](articles/26-compose-progress-stuck-at-zero.md) | [Watch](media/26.mp4) · [Still](media/26.webp) |
 
 ## Reproduce a recording
 

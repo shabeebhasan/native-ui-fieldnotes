@@ -251,3 +251,13 @@ Switch between calendar and week years on three dates while the ISO calendar and
 **Acceptance check** — Verify January 1 and December 30 move in opposite directions with YYYY, then check that January 4 matches in both modes.
 
 [Reference 1](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/Articles/dfDateFormatting10_4.html) · [Reference 2](https://developer.apple.com/documentation/foundation/date/formatstyle/symbol/yearforweekofyear) · [Reference 3](https://developer.apple.com/documentation/foundation/DateFormatter)
+
+## 26 · Fix a Jetpack Compose progress bar stuck at zero until the last file
+
+Why does a progress bar show 0% while the completed file count keeps rising?
+
+Compare two conversion orders with five simulated files, undo a step or clear the queue.
+
+**Acceptance check** — Verify three files show 0% and 60%, both bars reach 100% at five and an empty queue has no fraction.
+
+[Reference 1](https://developer.android.com/develop/ui/compose/components/progress) · [Reference 2](https://developer.android.com/develop/ui/compose/quick-guides/content/create-progress-indicator)
