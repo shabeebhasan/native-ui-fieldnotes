@@ -261,3 +261,13 @@ Compare two conversion orders with five simulated files, undo a step or clear th
 **Acceptance check** — Verify three files show 0% and 60%, both bars reach 100% at five and an empty queue has no fraction.
 
 [Reference 1](https://developer.android.com/develop/ui/compose/components/progress) · [Reference 2](https://developer.android.com/develop/ui/compose/quick-guides/content/create-progress-indicator)
+
+## 27 · Stop a SwiftUI image from overflowing its frame with clipped()
+
+Why does a wide SwiftUI image draw outside a square frame?
+
+Compare fill, center crop and fit on a landscape cover. Switch to the original aspect ratio for a control.
+
+**Acceptance check** — Check the sun and sail outside the square, hidden by the crop and visible within the fitted image. Check the 2:1 frame.
+
+[Reference 1](https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space) · [Reference 2](https://developer.apple.com/documentation/swiftui/view/clipped%28antialiased%3A%29)

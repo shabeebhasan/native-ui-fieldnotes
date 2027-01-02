@@ -386,5 +386,24 @@
     "date": "2027-01-01",
     "source": "26-compose-progress-stuck-at-zero.md",
     "ready": true
+  },
+  {
+    "number": 27,
+    "issue": 27,
+    "platform": "ios",
+    "slug": "swiftui-scaledtofill-clip-thumbnail",
+    "title": "Stop a SwiftUI image from overflowing its frame with clipped()",
+    "description": "See why scaledToFill draws beyond a SwiftUI thumbnail. Compare clipping after the frame with scaledToFit using a landscape cover and a square border.",
+    "question": "Why does a wide SwiftUI image draw outside a square frame?",
+    "demo": "Compare fill, center crop and fit on a landscape cover. Switch to the original aspect ratio for a control.",
+    "test": "Check the sun and sail outside the square, hidden by the crop and visible within the fitted image. Check the 2:1 frame.",
+    "caption": "The white border marks the thumbnail on an iPhone simulator. Follow the sun and sail as the image switches between cropping, fitting and overflowing.",
+    "sources": [
+      "https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space",
+      "https://developer.apple.com/documentation/swiftui/view/clipped%28antialiased%3A%29"
+    ],
+    "date": "2027-01-02",
+    "source": "27-swiftui-scaledtofill-clip-thumbnail.md",
+    "ready": true
   }
 ]

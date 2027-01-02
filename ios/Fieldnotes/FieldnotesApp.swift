@@ -74,7 +74,7 @@ import PhotosUI
 import ImageIO
 
 let titles = [1:"Night radio", 2:"Liquid controls", 4:"Clear controls", 5:"Saved selection",
-              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery", 23:"A steady ticket total", 25:"New Year receipts"]
+              6:"Adaptive library", 7:"Cover studio", 8:"1,000 episodes", 12:"Update scope", 13:"Room for words", 15:"Empty or filtered?", 17:"Keep the last track visible", 18:"Saffron delivery", 23:"A steady ticket total", 25:"New Year receipts", 27:"Cover crop"]
 let albums = ["Afterglow","Blue hour","Low tide","First light","Night train","Sundial"]
 
 struct Lab: View {
@@ -97,6 +97,7 @@ struct Lab: View {
                     else if id == 15 { LibrarySearchStudy() }
                     else if id == 17 { BottomBarStudy() }
                     else if id == 25 { ReceiptYearStudy() }
+                    else if id == 27 { CoverCropStudy() }
                     else if id == 23 { TicketStudy() }
                     else if id == 18 { SaffronRide().toolbar(recording ? .hidden : .visible, for: .navigationBar) }
 
@@ -814,6 +815,120 @@ private struct ReceiptYearStudy: View {
                         do { try await Task.sleep(for: .seconds(2)) } catch { return }
                     }
                 }
+            }
+        }
+    }
+}
+
+private struct CoverCropStudy: View {
+    enum Mode: String, CaseIterable {
+        case overflow = "Fill", crop = "Crop", fit = "Fit"
+    }
+
+    @State private var mode = Mode.overflow
+    @State private var wide = false
+
+    // One original 2:1 bitmap. The sun and sail are outside the middle square.
+    static let coast = UIGraphicsImageRenderer(size: CGSize(width: 480, height: 240)).image { canvas in
+        let c = canvas.cgContext
+        func ink(_ hex: Int) -> CGColor {
+            UIColor(red: CGFloat(hex >> 16) / 255, green: CGFloat(hex >> 8 & 255) / 255,
+                    blue: CGFloat(hex & 255) / 255, alpha: 1).cgColor
+        }
+        func shape(_ hex: Int, _ points: [(Int, Int)]) {
+            c.setFillColor(ink(hex))
+            c.addLines(between: points.map { CGPoint(x: $0.0, y: $0.1) })
+            c.closePath()
+            c.fillPath()
+        }
+        c.setFillColor(ink(0xff9273))
+        c.fill(CGRect(x: 0, y: 0, width: 480, height: 240))
+        c.setFillColor(ink(0xffecac))
+        c.fillEllipse(in: CGRect(x: 28, y: 20, width: 84, height: 84))
+        shape(0xb85264, [(0,122),(52,88),(93,103),(174,47),(266,124),(381,65),(480,102),(480,165),(0,165)])
+        shape(0x493d68, [(0,143),(91,119),(144,136),(275,25),(368,122),(480,94),(480,175),(0,175)])
+        shape(0xffe7cc, [(224,68),(275,25),(316,68),(278,53),(262,63),(254,54)])
+        shape(0x163551, [(0,152),(165,116),(224,136),(268,105),(341,137),(480,70),(480,162),(0,162)])
+        c.setFillColor(ink(0x26a6a9))
+        c.fill(CGRect(x: 0, y: 153, width: 480, height: 87))
+        shape(0x17748a, [(108,153),(254,223),(372,153)])
+        shape(0x102f48, [(0,179),(115,188),(210,240),(0,240)])
+        for x in stride(from: 5, through: 122, by: 18) {
+            shape(0x102f48, [(x-18,196),(x,84+x/2+x%23),(x+18,196)])
+        }
+        shape(0xfff0d1, [(395,175),(425,104),(425,175)])
+        shape(0xffb55a, [(430,175),(430,121),(454,175)])
+        shape(0x12304c, [(389,181),(462,181),(449,193),(400,193)])
+        for (x, y, w) in [(27,161,68),(158,173,85),(284,188,34),(352,208,96),(249,225,57)] {
+            c.setFillColor(ink(0xffe4b2))
+            c.fill(CGRect(x: x, y: y, width: w, height: 3))
+        }
+    }
+
+    @ViewBuilder
+    private func thumbnail(width: CGFloat, height: CGFloat) -> some View {
+        let art = Image(uiImage: Self.coast).resizable()
+        switch mode {
+        case .overflow:
+            art.scaledToFill().frame(width: width, height: height)
+        case .crop:
+            art.scaledToFill().frame(width: width, height: height).clipped()
+        case .fit:
+            art.scaledToFit().frame(width: width, height: height)
+        }
+    }
+
+    private var result: String {
+        if wide { return "Same ratio. All three modes show the entire image." }
+        switch mode {
+        case .overflow: return "The sun and sail cross the white border."
+        case .crop: return "Only the center mountain remains. The edges are cropped."
+        case .fit: return "Both landmarks fit. The square has space above and below."
+        }
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 19) {
+                Text("FIELDNOTES    /    27").font(.caption.monospaced().bold()).foregroundStyle(.mint)
+                Text("Cover crop").font(.largeTitle.bold())
+                HStack {
+                    Text("North Sound").font(.headline)
+                    Spacer()
+                    Text(wide ? "2:1 frame" : "1:1 frame").font(.subheadline.monospaced())
+                }
+                GeometryReader { proxy in
+                    let side = min(166, proxy.size.width / 2)
+                    thumbnail(width: wide ? 2 * side : side, height: side)
+                        .background(Color.white.opacity(0.08))
+                        .overlay(Rectangle().strokeBorder(.white, lineWidth: 2))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+                .frame(height: 190).accessibilityHidden(true)
+                Picker("Image treatment", selection: $mode) {
+                    ForEach(Mode.allCases, id: \.self) { Text($0.rawValue) }
+                }.pickerStyle(.segmented)
+                Toggle("Match the artwork’s ratio", isOn: $wide)
+                Divider()
+                Text(mode == .fit ? ".scaledToFit()" : ".scaledToFill()")
+                Text(".frame(width: …, height: …)")
+                Text(mode == .crop ? ".clipped()" : "// No clip")
+                    .foregroundStyle(mode == .crop ? Color.mint : .orange)
+                Text(result).font(.body).fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.body.monospaced()).padding(24).frame(maxWidth: 520)
+        }
+        .background(Color(red: 0.035, green: 0.08, blue: 0.13).ignoresSafeArea())
+        .task {
+            guard recording else { return }
+            for _ in 0..<16 {
+                for step in [Mode.fit, .overflow, .crop, .fit] {
+                    mode = step
+                    wide = false
+                    do { try await Task.sleep(for: .seconds(2)) } catch { return }
+                }
+                wide = true
+                do { try await Task.sleep(for: .seconds(2)) } catch { return }
             }
         }
     }
