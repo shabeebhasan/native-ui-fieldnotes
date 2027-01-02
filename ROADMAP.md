@@ -271,3 +271,13 @@ Compare fill, center crop and fit on a landscape cover. Switch to the original a
 **Acceptance check** — Check the sun and sail outside the square, hidden by the crop and visible within the fitted image. Check the 2:1 frame.
 
 [Reference 1](https://developer.apple.com/documentation/swiftui/fitting-images-into-available-space) · [Reference 2](https://developer.apple.com/documentation/swiftui/view/clipped%28antialiased%3A%29)
+
+## 28 · Keep the last Text visible in a Jetpack Compose Row with weight
+
+Why does a track duration disappear even with ellipsis enabled on the title?
+
+Switch between a short title, a long title and a filename while comparing two rows with identical text overflow settings.
+
+**Acceptance check** — Check both rows show 4:08 for Dawn. Verify the weighted title leaves room for 4:08 and 1:12:36 on the two longer samples.
+
+[Reference 1](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable) · [Reference 2](https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/RowScope) · [Reference 3](https://developer.android.com/develop/ui/compose/text/configure-layout)

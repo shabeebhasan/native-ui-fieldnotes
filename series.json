@@ -405,5 +405,25 @@
     "date": "2027-01-02",
     "source": "27-swiftui-scaledtofill-clip-thumbnail.md",
     "ready": true
+  },
+  {
+    "number": 28,
+    "issue": 28,
+    "platform": "android",
+    "slug": "compose-row-weight-keep-duration-visible",
+    "title": "Keep the last Text visible in a Jetpack Compose Row with weight",
+    "description": "Fix a long title that hides the duration in a Compose Row. Compare the same track with and without Modifier.weight and test a filename without spaces.",
+    "question": "Why does a track duration disappear even with ellipsis enabled on the title?",
+    "demo": "Switch between a short title, a long title and a filename while comparing two rows with identical text overflow settings.",
+    "test": "Check both rows show 4:08 for Dawn. Verify the weighted title leaves room for 4:08 and 1:12:36 on the two longer samples.",
+    "caption": "Two Compose rows on the Android emulator share the same track. The lower row gives the duration room before measuring the title.",
+    "sources": [
+      "https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/Row.composable",
+      "https://developer.android.com/reference/kotlin/androidx/compose/foundation/layout/RowScope",
+      "https://developer.android.com/develop/ui/compose/text/configure-layout"
+    ],
+    "date": "2027-01-02",
+    "source": "28-compose-row-weight-keep-duration-visible.md",
+    "ready": true
   }
 ]

@@ -52,11 +52,12 @@ Select a numbered study from the launcher. On Android, use the system Back gestu
 | 25 · iOS | [Fix the wrong year in SwiftUI dates with yyyy instead of YYYY](https://shabeeb.baydot.net/blog/swiftui-dateformatter-wrong-year/) | [Markdown](articles/25-swiftui-dateformatter-wrong-year.md) | [Watch](media/25.mp4) · [Still](media/25.webp) |
 | 26 · Android | [Fix a Jetpack Compose progress bar stuck at zero until the last file](https://shabeeb.baydot.net/blog/compose-progress-stuck-at-zero/) | [Markdown](articles/26-compose-progress-stuck-at-zero.md) | [Watch](media/26.mp4) · [Still](media/26.webp) |
 | 27 · iOS | [Stop a SwiftUI image from overflowing its frame with clipped()](https://shabeeb.baydot.net/blog/swiftui-scaledtofill-clip-thumbnail/) | [Markdown](articles/27-swiftui-scaledtofill-clip-thumbnail.md) | [Watch](media/27.mp4) · [Still](media/27.webp) |
+| 28 · Android | [Keep the last Text visible in a Jetpack Compose Row with weight](https://shabeeb.baydot.net/blog/compose-row-weight-keep-duration-visible/) | [Markdown](articles/28-compose-row-weight-keep-duration-visible.md) | [Watch](media/28.mp4) · [Still](media/28.webp) |
 
 ## Reproduce a recording
 
 - In the iOS scheme's Run environment, set LAB to a supported study number and CAPTURE to 1 for scripted changes. Remove both for manual testing.
-- On Android, after installing the app, try `adb shell am start -S -n dev.fieldnotes/.MainActivity --ei lab 9 --ez capture true`. Scripted sequences are available for studies 3, 9, 10 and 11.
+- On Android, after installing the app, try `adb shell am start -S -n dev.fieldnotes/.MainActivity --ei lab 9 --ez capture true`. Scripted sequences are available for studies 3, 9, 10 and 11. Use `--ei lab 28` to cycle through the three track names. Omit the capture flag for manual selection.
 - The photo study shows built-in covers in the recording. Choose your own image to exercise the picker. The player does not output audio.
 - The benchmark module includes a generator and comparison test. See study 11 for separate commands. The emulator recording shows the journey only. No physical-device measurements or accessibility certification are claimed.
 

@@ -28,13 +28,15 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.*
 
 private val titles = mapOf(1 to "Night radio",3 to "Focus the cover",4 to "Clear controls",
     5 to "Saved selection",6 to "Adaptive library",7 to "Cover studio",8 to "1,000 episodes",
     9 to "Search sessions",10 to "Shared artwork",11 to "Startup journey",14 to "Wrap the filters",
-    16 to "Reorder the queue", 19 to "Saffron delivery", 24 to "Select available seats", 26 to "Stuck at zero?")
+    16 to "Reorder the queue", 19 to "Saffron delivery", 24 to "Select available seats", 26 to "Stuck at zero?",
+    28 to "Where did the time go?")
 private val albums = listOf("Afterglow","Blue hour","Low tide","First light","Night train","Sundial")
 private val mint = Color(0xFF80EDD1)
 private val navy = Color(0xFF0A1020)
@@ -64,6 +66,7 @@ fun Studies(initial: Int, capture: Boolean) {
                     16 -> QueueStudy(capture)
                     24 -> SeatStudy(capture)
                     26 -> ImportStudy(capture)
+                    28 -> TrackWidthStudy(capture)
                     else -> LazyColumn { items(titles.keys.toList()) { key ->
                         TextButton({ id = key },Modifier.fillMaxWidth()) { Text("%02d    ".format(key)+titles.getValue(key)) }
                     } }
@@ -484,5 +487,70 @@ private fun ImportMeter(label: String, code: String, value: Float, tint: Color) 
             .semantics { contentDescription = label }, color = tint, trackColor = Color(0xFF41506C))
         Text(code, color = Color(0xFFE5ECFF), fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
             style = MaterialTheme.typography.bodyMedium)
+    }
+}
+
+private data class TrackSample(val label: String, val title: String, val duration: String)
+
+private val trackSamples = listOf(
+    TrackSample("Short", "Dawn", "4:08"),
+    TrackSample("Long", "Between the Lighthouse and the Last Morning Ferry", "4:08"),
+    TrackSample("File", "untitled_session_side_b_take_047_remastered.wav", "1:12:36")
+)
+
+@Composable
+private fun TrackWidthStudy(capture: Boolean) {
+    var selected by rememberSaveable { mutableIntStateOf(1) }
+    val sample = trackSamples[selected]
+    LaunchedEffect(capture) {
+        if (!capture) return@LaunchedEffect
+        repeat(24) {
+            for (index in listOf(1, 0, 2, 0)) {
+                selected = index
+                delay(2000)
+            }
+        }
+    }
+    Column(Modifier.verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(15.dp)) {
+        Text("QUEUE   /   SAMPLE TRACK", color = mint, style = MaterialTheme.typography.labelLarge)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            trackSamples.forEachIndexed { index, item ->
+                FilterChip(selected = selected == index, onClick = { selected = index },
+                    label = { Text(item.label) },
+                    colors = FilterChipDefaults.filterChipColors(
+                        labelColor = Color.White, selectedLabelColor = navy, selectedContainerColor = mint
+                    ))
+            }
+        }
+        Text(sample.title, style = MaterialTheme.typography.titleMedium)
+        Text("Duration   " + sample.duration, color = mint, style = MaterialTheme.typography.titleSmall)
+        TrackWidthCard(sample, selected, weighted = false)
+        TrackWidthCard(sample, selected, weighted = true)
+        Text("Both titles use one line and an ellipsis. The second row measures the time before giving the title its space.",
+            style = MaterialTheme.typography.bodyMedium, color = Color(0xFFBECDE5))
+    }
+}
+
+@Composable
+private fun TrackWidthCard(track: TrackSample, cover: Int, weighted: Boolean) {
+    val accent = if (weighted) mint else Color(0xFFFFBD89)
+    Column(Modifier.fillMaxWidth().background(Color(0xFF1A2944), RoundedCornerShape(18.dp))
+        .padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(if (weighted) "02   /   Weighted title" else "01   /   No weight",
+            color = accent, style = MaterialTheme.typography.titleMedium)
+        Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Cover(cover, Modifier.size(48.dp))
+            Text(track.title, modifier = if (weighted) Modifier.weight(1f) else Modifier,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.bodyLarge)
+            Text(track.duration, maxLines = 1, color = accent,
+                style = MaterialTheme.typography.titleMedium)
+        }
+        Text(if (weighted) "Modifier.weight(1f)" else "Modifier",
+            fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+            color = Color(0xFFD5E2F8), style = MaterialTheme.typography.bodyMedium)
     }
 }
